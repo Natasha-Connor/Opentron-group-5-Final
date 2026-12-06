@@ -89,7 +89,7 @@ END PROCEDURE
 
 **Purpose**
 
-Test if fluorescein is carried back into a clear buffer source well during three 20 µL transfers. Compare fresh and reused P20 tips at dispense heights of 5 and 6 mm, with tip-contact positive controls at 3 mm.
+Test if fluorescein is carried back into a clear buffer source well during three 20 µL transfers. Compare fresh and reused P20 tips at dispense heights of 5 and 6 mm, with tip-contact as positive controls at 3 mm.
 
 **Inputs**
 
@@ -101,7 +101,7 @@ Test if fluorescein is carried back into a clear buffer source well during three
 **Outputs**
 
 - A source plate with 24 buffer wells for carryback measurement, each left with 62.4 µL after three 20 µL transfers, and 2 buffer-only blanks in A4 and B4 at the same 62.4 µL.
-- A receiving plate with 72 wells, each prefilled with 100 µL fluorescein and assigned one 20 µL buffer transfer. Columns 4, 8 and 12 are left empty.
+- A receiving plate with 72 wells, each prefilled with 100 µL fluorescein and one 20 µL buffer transfer. 
 
 **Pseudocode**
 
