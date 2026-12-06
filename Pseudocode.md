@@ -4,7 +4,7 @@ Code -
 ## Code B - Forward-Dye Delivery Test
 **Purpose**
 
-Compare fluorescein delivery across three 20 µL transfers using fresh or reused tips at 5 and 6 mm above the receiving well floor. Run tip-contact at 3 mm for positive controls.
+Compare fluorescein delivery across three 20 µL transfers using fresh or reused tips at 5 and 6 mm above the receiving well floor. Tip-contact at 3 mm for positive controls.
 
 **Inputs**
 
