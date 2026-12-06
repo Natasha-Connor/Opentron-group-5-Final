@@ -14,8 +14,8 @@ Compare fluorescein delivery across three 20 µL transfers using fresh or reused
 
 **Outputs**
 
-- A receiving plate with 54 assay wells, each receiving 100 µL buffer and a 20 µL fluorescein transfer.
-- Four buffer-only blanks in E9–E12, each containing 120 µL buffer.
+- A receiving plate with 54 used wells, each receiving 100 µL buffer and a 20 µL fluorescein transfer.
+- Four buffer only blanks in E9–E12, each containing 120 µL buffer.
 - Eight reserved reference wells in F9–F12 and G9–G12 for manual preparation with 100 µL buffer and 20 µL fluorescein.
 
 **Pseudocode**
