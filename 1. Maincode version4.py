@@ -106,12 +106,10 @@ P300_MIN, P300_CAP = 20.0, 299.5
 # speeds. Where a real speed is wanted, set uL/s and let rate_for convert.
 ASPIRATE_RATE = 0.4
 BULK_RATE = 1.0
-GENTLE_RATE = 0.3
 DISPENSE_RATE = 0.5
 PREP_RATE = 0.8
 TOUCH_SPEED = 20
 
-MIX_COMPLEX, MIX_MIN = (1.5, 12), 3
 
 # The three-stroke mix, for both the step-1 arms and the step-3 master
 # mix, set either side of the P300's 92.86 default. Nothing is shear-
@@ -121,6 +119,9 @@ MIX_COMPLEX, MIX_MIN = (1.5, 12), 3
 # limit. Watch the master-mix tube, which fills to ~95% of 1.5 mL.
 MIX_FAST_N, MIX_FAST_ULS = 2, 120.0
 MIX_SLOW_N, MIX_SLOW_ULS = 1, 60.0
+# Step 4 is the one mix where siRNA and lipid have already met, so its fast
+# strokes are held at about the P300's own default rather than above it.
+MIX_COMPLEX_FAST_ULS = 90.0
 SIRNA_PUSH_OUT = 1.0
 
 # Conditions carried through step 1 together. The siRNA waits in a dry
@@ -652,53 +653,42 @@ def run(protocol: protocol_api.ProtocolContext):
             if dest in level:
                 level[dest] += this
 
-    def mix_well(pip, w, z):
-        """The complexes, step 4: floor to surface, slowly and many times -
-        the one mix where siRNA and lipid have already met."""
-        vol = level[w]
-        stroke = min(vol * 0.5, (pip.max_volume - 0.5) * 0.8)
-        if stroke < 1.0:
-            return
-        passes, most = MIX_COMPLEX
-        strokes = min(most, max(MIX_MIN, int(math.ceil(passes * vol / stroke))))
-        hop(pip, w)
-        for _ in range(strokes):
-            pip.aspirate(stroke, w.bottom(z(0)), rate=GENTLE_RATE)
-            pip.dispense(stroke, w.bottom(z(level[w])), rate=GENTLE_RATE, push_out=0)
-
-    def mix_master(pip, w):
-        """The lipid master mix, step 3: same three strokes as the prep plate,
-        taken and returned at TUBE_FLOOR_Z. No height arithmetic needed - half
-        of even the smallest mix tube still stands far above the tip."""
-        vol = level[w]
-        stroke = min(vol * 0.5, (pip.max_volume - 0.5) * 0.8)
+    def mix_strokes(pip, w, stroke, low_z, high_z, fast_uls):
+        """The run's one mixing pattern: MIX_FAST_N strokes at fast_uls, then
+        MIX_SLOW_N at MIX_SLOW_ULS. Draws at low_z, returns at high_z."""
         if stroke < P300_MIN:
             return
-        aim = w.bottom(TUBE_FLOOR_Z)
         hop(pip, w)
-        for n, speed in ((MIX_FAST_N, MIX_FAST_ULS),
-                         (MIX_SLOW_N, MIX_SLOW_ULS)):
+        for n, speed in ((MIX_FAST_N, fast_uls), (MIX_SLOW_N, MIX_SLOW_ULS)):
             r = rate_for(pip, speed)
             for _ in range(n):
-                pip.aspirate(stroke, aim, rate=r)
-                pip.dispense(stroke, aim, rate=r, push_out=0)
+                pip.aspirate(stroke, w.bottom(low_z), rate=r)
+                pip.dispense(stroke, w.bottom(high_z), rate=r, push_out=0)
+
+    def half_stroke(pip, w):
+        """Half the vessel, or as much as the pipette can take."""
+        return min(level[w] * 0.5, (pip.max_volume - 0.5) * 0.8)
 
     def mix_prep(pip, w):
-        """The step-1 mix: fold the siRNA off the floor up into its Opti-MEM.
-        Draws low where the siRNA is, returns just under the surface, so each
-        stroke turns the well over rather than stirring one spot."""
-        if mix_stroke < P300_MIN:
-            return
-        vol = level[w]
-        low = w.bottom(MIX_PREP_Z)
-        high = w.bottom(max(MIX_PREP_Z + 0.5, vol / prep_area - 0.5))
-        hop(pip, w)
-        for n, speed in ((MIX_FAST_N, MIX_FAST_ULS),
-                         (MIX_SLOW_N, MIX_SLOW_ULS)):
-            r = rate_for(pip, speed)
-            for _ in range(n):
-                pip.aspirate(mix_stroke, low, rate=r)
-                pip.dispense(mix_stroke, high, rate=r, push_out=0)
+        """Step 1: fold the siRNA off the floor up into its Opti-MEM. Draws low
+        where the siRNA is, returns just under the surface, so each stroke
+        turns the well over rather than stirring one spot."""
+        high = max(MIX_PREP_Z + 0.5, level[w] / prep_area - 0.5)
+        mix_strokes(pip, w, mix_stroke, MIX_PREP_Z, high, MIX_FAST_ULS)
+
+    def mix_master(pip, w):
+        """Step 3: the lipid master mix, taken and returned at TUBE_FLOOR_Z.
+        No height arithmetic needed - half of even the smallest mix tube still
+        stands far above the tip."""
+        mix_strokes(pip, w, half_stroke(pip, w), TUBE_FLOOR_Z, TUBE_FLOOR_Z,
+                    MIX_FAST_ULS)
+
+    def mix_complex(pip, w):
+        """Step 4: the two arms just met, so this is the only mix that can
+        shear what it is mixing. Floor to surface, fast strokes at about the
+        pipette's default instead of above it."""
+        mix_strokes(pip, w, half_stroke(pip, w), prep_z(0), prep_z(level[w]),
+                    MIX_COMPLEX_FAST_ULS)
 
     def change_medium():
         """Column by column: drain to waste, refill, move on. Draining the whole
@@ -799,13 +789,16 @@ def run(protocol: protocol_api.ProtocolContext):
     done(p300)
     wait(p.stand_min)
 
-    say(">> 4. Combining, %.1f uL into each of %d condition(s)" % (arm_ul, len(dosed)))
+    say(">> 4. Combining, %.1f uL into each of %d condition(s), then mixed "
+        "%d x at %.0f uL/s and %d x at %.0f uL/s"
+        % (arm_ul, len(dosed), MIX_FAST_N, MIX_COMPLEX_FAST_ULS,
+           MIX_SLOW_N, MIX_SLOW_ULS))
     for c in dosed:
         pick(p300)
         for this in split_equal(arm_ul, P300_CAP):
             take(p300, c["mix"], this, tube_z)
             give(p300, c["prep"], this, prep_z)
-        mix_well(p300, c["prep"], prep_z)
+        mix_complex(p300, c["prep"])
         done(p300)
 
     wait(p.incubation_min)
