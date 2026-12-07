@@ -4,7 +4,7 @@ metadata = {"apiLevel": "2.19"}
 LOW = 5           # low dispense height, mm above the cell-well floor
 HIGH = 6          # high dispense height, mm above the cell-well floor
 CONTACT = 3.0       # tip-contact control dispense height, mm above the cell-well floor
-RESERVOIR_MM = 2  # aspirate from 2.0 mm above the reservoir floor
+RESERVOIR_MM = 1  # aspirate from 1.0 mm above the reservoir floor
 PREP_Z = -3         # dispense/blow-out: top(-3) = 3 mm below the well rim
 
 # Labware
