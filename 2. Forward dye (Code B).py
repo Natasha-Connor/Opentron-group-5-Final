@@ -15,7 +15,7 @@ RESERVOIR = "4ti0131_12_reservoir_21000ul"           # slot 5, A1 fluorescein, A
 # Preparing volumes (uL)
 CELL_BUFFER_UL = 100
 BLANK_BUFFER_UL = 120
-SOURCE_DYE_UL = 122.4   # 4 x 20 uL used, 42.4 uL left
+SOURCE_DYE_UL = 204     # 4 x 20 uL used, 124 uL left
 TRANSFER_UL = 20
 
 # Design: 3 heights x 2 tip policies x 3 replicate runs = 18 runs.
@@ -64,7 +64,7 @@ EXPECTED_BLANKS = 4
 EXPECTED_REFERENCES = 8
 EXPECTED_RUNS_PER_COMBO = 3            # per height x tip policy
 
-DELIVER_SOURCE_Z = 1       # mm above the source (fluorescein) well floor; stays submerged down to 42.4 uL
+DELIVER_SOURCE_Z = 1       # mm above the source (fluorescein) well floor; stays submerged down to 124 uL
 DELIVER_ASPIRATE_RATE = 0.4
 DELIVER_DISPENSE_RATE = 0.5
 
