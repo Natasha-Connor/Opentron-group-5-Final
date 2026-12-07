@@ -16,6 +16,9 @@ CELL_PLATE = "costar3370flatbottomtransparent_96_wellplate_200ul"
 PREP_PLATE = "costar3370flatbottomtransparent_96_wellplate_200ul"
 RESERVOIR = "4ti0131_12_reservoir_21000ul"       # used for waste and for medium
 TIPS_20, TIPS_300 = "opentrons_96_tiprack_20ul", "opentrons_96_tiprack_300ul"
+# A fresh tip for every single transfer needs more than one P20 rack: 20 siRNAs
+# at 4 replicates is 110 tips. The second rack goes in the one free slot.
+TIPS_20_SLOT_2 = 9
 
 TEMP_MODULE = "temperature module gen2"
 TUBE_RACK = "opentrons_24_aluminumblock_nest_1.5ml_screwcap"
@@ -53,7 +56,7 @@ FIRST_COLUMN, PREP_FIRST_COLUMN, ROWS_PER_BLOCK = 1, 1, 8
 # "bottom" heights are up from a well's floor; "top" heights are from its rim
 # (+ above, - below). The first three sit close to a hard surface or to cells:
 # re-measure before changing them.
-REMOVE_Z = 1.0           # above the cell-well floor when removing medium. Also
+REMOVE_Z = 0.5           # above the cell-well floor when removing medium. Also
                          # sets what stays behind: REMOVE_Z x floor area.
 PREP_FLOOR_Z = 1.0       # above the prep-well floor when drawing complexes. No
                          # cells there, so it can go lower. Jog it once.
@@ -68,7 +71,12 @@ TUBE_FLOOR_Z = 1.0       # above a tube's floor. Higher than the plates on
 MIN_Z = 1.0              # lowest aim anywhere else
 SUBMERGE = 2.0           # how far under the liquid surface the tip aims
 DISPENSE_FROM_TOP = -2.0     # just inside the rim, for medium added from above
-DELIVER_Z_FROM_TOP = 2.0     # above the cell-well rim, where the drop is let go
+DELIVER_Z = 5.0          # above the cell-well floor, where the dose is let go.
+                         # Inside the well, not over the rim: from the rim a
+                         # 20 uL drop falls ~10 mm and can break up or catch the
+                         # wall. At 5 mm it falls under 2 mm onto the surface and
+                         # still clears 120 uL of liquid by 1.3 mm, so the tip
+                         # never touches the well. Measured on the robot.
 RESERVOIR_MIN_DEPTH = 3.0    # least depth left in a reservoir channel
 
 # SAFE_Z is measured from the deck, not from a well. The OT-2 plans a move from
@@ -96,7 +104,12 @@ SIRNA_PER_WELL = 0.2     # of the 10 uM working stock: 2 pmol, 16.3 nM on cells
 REAGENT_PER_WELL = 0.2   # neat Lipofectamine
 DOSE_UL = 20.0           # complex onto the cells, one P20 aspiration
 ARRIVAL_UL = 100.0       # medium the cells arrive in (her 1 mL, scaled by ten)
-WELL_TARGET_UL = 100.0   # medium left on them after the change
+# The medium change takes this much off each well and puts the same amount of
+# fresh medium back, so the well returns to the volume it started at and there
+# is no second setting to keep in step. 80 of 100 uL is as much as can come off
+# while the tip stays in liquid at REMOVE_Z and well clear of the cells; the
+# preflight refuses the run if REMOVE_Z is ever raised enough to break that.
+EXCHANGE_UL = 80.0       # removed, then replaced, per well
 
 EXCESS = 1.15            # make 15 % more than needed: the last drop never comes out
 TUBE_DEAD = 15.0         # left at the bottom of a tube, out of the tip's reach
@@ -182,7 +195,7 @@ def run(protocol: protocol_api.ProtocolContext):
     # PART 3 - DECK
     # =========================================================================
     # Slot layout:  10 -         11 -           12 trash
-    #                7 siRNA*     8 tubes RT     9 -    * chilled, on the module
+    #                7 siRNA*     8 tubes RT     9 P20 tips 2nd
     #                4 waste      5 reservoir    6 P300 tips
     #                1 cells      2 prep         3 P20 tips
     # Waste sits directly above the cells: spent medium travels one slot, with
@@ -190,6 +203,7 @@ def run(protocol: protocol_api.ProtocolContext):
     cells = protocol.load_labware(CELL_PLATE, 1)
     prep = protocol.load_labware(PREP_PLATE, 2)
     rack20 = protocol.load_labware(TIPS_20, 3)
+    rack20b = protocol.load_labware(TIPS_20, TIPS_20_SLOT_2)
     waste = protocol.load_labware(RESERVOIR, 4)
     reservoir = protocol.load_labware(RESERVOIR, 5)
     rack300 = protocol.load_labware(TIPS_300, 6)
@@ -198,7 +212,8 @@ def run(protocol: protocol_api.ProtocolContext):
     module.set_temperature(TEMP_C)
     rt = protocol.load_labware(RT_RACK, RT_SLOT)  # lipid and medium, ambient
     p300 = protocol.load_instrument(P300, P300_MOUNT, tip_racks=[rack300])
-    p20 = protocol.load_instrument(P20, P20_MOUNT, tip_racks=[rack20])
+    p20 = protocol.load_instrument(P20, P20_MOUNT,
+                                   tip_racks=[rack20, rack20b])
 
     waste_wells = [waste[ch] for ch in WASTE_CHANNELS]
     try:
@@ -314,11 +329,12 @@ def run(protocol: protocol_api.ProtocolContext):
     reagent_neat = round(sum(mix_reagent), 2)
     optimem_in_mix = round(sum(mix_optimem), 2)
 
-    # Medium change: REMOVE_Z decides what stays behind; you choose the final
-    # volume; the top-up is the difference.
+    # Medium change: take EXCHANGE_UL off and put EXCHANGE_UL back. residual_ul
+    # is what REMOVE_Z puts out of the tip's reach, and the preflight checks the
+    # surface never falls that low, so the full EXCHANGE_UL really comes off.
     residual_ul = round(REMOVE_Z * cells_area, 1)
-    remove_ul = round(max(0.0, ARRIVAL_UL - residual_ul), 1)
-    topup_ul = round(WELL_TARGET_UL - residual_ul, 1)
+    remove_ul = EXCHANGE_UL
+    topup_ul = EXCHANGE_UL
 
     # Totals per liquid. Reagent-only gets Opti-MEM in place of siRNA.
     n_reagent_only = sum(1 for c in conditions if c["kind"] == "reagent_only")
@@ -329,9 +345,9 @@ def run(protocol: protocol_api.ProtocolContext):
                     if p.do_medium_change else 0.0)
     waste_total = round(remove_ul * n_wells, 1) if p.do_medium_change else 0.0
 
-    # What a well holds when the dose lands, whichever path was taken.
-    final_well_ul = ((WELL_TARGET_UL if p.do_medium_change else ARRIVAL_UL)
-                     + DOSE_UL)
+    # What a well holds when the dose lands. The exchange puts back exactly
+    # what it took, so this is the same whether the medium change runs or not.
+    final_well_ul = ARRIVAL_UL + DOSE_UL
 
     # ---- 4d. How much to load ------------------------------------------------
     def roundup(v, step):
@@ -379,10 +395,14 @@ def run(protocol: protocol_api.ProtocolContext):
 
     # P300: two per column for the medium change (drain, refill) if it runs,
     #       one for Opti-MEM, one to mix the master mix, one per dosed condition.
-    # P20:  one per source tube, one for Lipofectamine, one per dosed condition.
+    # P20:  one per source tube, one for Lipofectamine, and one per DOSED WELL
+    #       - a fresh tip for every transfer, replicates included. A tip that
+    #       has dispensed once is wetted and delivers slightly more than a dry
+    #       one, so sharing a tip across replicates makes the first replicate
+    #       differ from the rest. Fresh tips make them all alike.
     n_tips300 = ((2 * len(cols_in_use) if p.do_medium_change else 0)
                  + 2 + len(dosed))
-    n_tips20 = len(sourced) + 1 + len(dosed)
+    n_tips20 = len(sourced) + 1 + n_dosed_wells
 
     # =========================================================================
     # PART 5 - PREFLIGHT: refuse a run that cannot work, before touching cells
@@ -400,13 +420,9 @@ def run(protocol: protocol_api.ProtocolContext):
         (min(optimem_in_arm, arm_ul) >= P300_MIN,
          "The P300 would meter %.1f uL, under its %.0f uL minimum. Raise "
          "replicates or the dose." % (min(optimem_in_arm, arm_ul), P300_MIN)),
-        (not p.do_medium_change or topup_ul >= P300_MIN,
-         "Top-up is %.1f uL (REMOVE_Z leaves %.0f uL), under the P300's "
-         "minimum. Lower REMOVE_Z or raise the medium left on cells."
-         % (topup_ul, residual_ul)),
-        (not p.do_medium_change or remove_ul >= P300_MIN,
-         "Only %.1f uL would be removed per well, under the P300's minimum."
-         % remove_ul),
+        (not p.do_medium_change or EXCHANGE_UL >= P300_MIN,
+         "The exchange is %.1f uL, under the P300's %.0f uL minimum."
+         % (EXCHANGE_UL, P300_MIN)),
         # -- Volumes fit their vessels --
         (SIRNA_PER_WELL < arm_per_well and REAGENT_PER_WELL < arm_per_well,
          "siRNA or Lipofectamine per well does not fit a %.2f uL arm."
@@ -435,9 +451,21 @@ def run(protocol: protocol_api.ProtocolContext):
          % (max(mix_fill or [0]), tube_max)),
         (max(sirna_load, lipo_load) <= tube_max,
          "A source tube would need more than %.0f uL." % tube_max),
-        (not p.do_medium_change or residual_ul < ARRIVAL_UL,
-         "REMOVE_Z of %.2f mm leaves %.0f uL, but the cells only arrive in "
-         "%.0f uL." % (REMOVE_Z, residual_ul, ARRIVAL_UL)),
+        (not p.do_medium_change or ARRIVAL_UL - EXCHANGE_UL >= residual_ul,
+         "Removing %.0f uL drops the surface to %.0f uL, but REMOVE_Z of %.2f mm "
+         "holds %.1f uL out of the tip's reach, so the tip would draw air and "
+         "less than %.0f uL would come off. Lower REMOVE_Z below %.2f mm, or "
+         "lower EXCHANGE_UL to %.0f uL."
+         % (EXCHANGE_UL, ARRIVAL_UL - EXCHANGE_UL, REMOVE_Z, residual_ul,
+            EXCHANGE_UL, (ARRIVAL_UL - EXCHANGE_UL) / cells_area,
+            ARRIVAL_UL - residual_ul)),
+        (DELIVER_Z > final_well_ul / cells_area,
+         "The dose is released at %.1f mm but a dosed well stands %.2f mm deep, "
+         "so the tip would sit in the liquid. Raise DELIVER_Z above %.2f mm."
+         % (DELIVER_Z, final_well_ul / cells_area, final_well_ul / cells_area)),
+        (DELIVER_Z < cells["A1"].depth,
+         "DELIVER_Z of %.1f mm is above the %.2f mm rim of a cell well."
+         % (DELIVER_Z, cells["A1"].depth)),
         (final_well_ul <= cells["A1"].max_volume,
          "%.0f uL on the cells plus a %.0f uL dose is over the %.0f uL well."
          % (final_well_ul - DOSE_UL, DOSE_UL, cells["A1"].max_volume)),
@@ -452,8 +480,12 @@ def run(protocol: protocol_api.ProtocolContext):
          "%.1f mL each. Add channels to WASTE_CHANNELS."
          % (waste_total / 1000.0, len(waste_wells),
             min(WASTE_FILL_MAX, waste_wells[0].max_volume) / 1000.0)),
-        (n_tips300 <= 96, "Need %d P300 tips; one rack holds 96." % n_tips300),
-        (n_tips20 <= 96, "Need %d P20 tips; one rack holds 96." % n_tips20),
+        (n_tips300 <= 96 * len(p300.tip_racks),
+         "Need %d P300 tips; %d rack(s) on the deck hold %d."
+         % (n_tips300, len(p300.tip_racks), 96 * len(p300.tip_racks))),
+        (n_tips20 <= 96 * len(p20.tip_racks),
+         "Need %d P20 tips; %d rack(s) on the deck hold %d."
+         % (n_tips20, len(p20.tip_racks), 96 * len(p20.tip_racks))),
     ]
     problems = [msg for ok, msg in checks if not ok]
     if problems:
@@ -510,9 +542,10 @@ def run(protocol: protocol_api.ProtocolContext):
                c["prep"].well_name if c["prep"] else "-",
                ", ".join(w.well_name for w in c["dests"])))
     if p.do_medium_change:
-        say("Medium change: remove %.0f uL, REMOVE_Z leaves ~%.0f uL, top up "
-            "%.1f uL -> %.0f uL per well. Column by column."
-            % (remove_ul, residual_ul, topup_ul, WELL_TARGET_UL))
+        say("Medium change: %.0f uL off and %.0f uL fresh back, per well, column "
+            "by column. Surface falls to %.0f uL; REMOVE_Z holds ~%.0f uL below "
+            "the tip, so it stays in liquid throughout."
+            % (remove_ul, topup_ul, ARRIVAL_UL - EXCHANGE_UL, residual_ul))
     else:
         say("Medium change: OFF. Cells keep the %.0f uL they arrive in."
             % ARRIVAL_UL)
@@ -543,10 +576,20 @@ def run(protocol: protocol_api.ProtocolContext):
             at[pip.mount] = w.parent
 
     def pick(pip):
-        rack = pip.tip_racks[0]
-        pip.move_to(rack.wells()[0].top(), minimum_z_height=SAFE_Z)
-        at[pip.mount] = rack
-        pip.pick_up_tip()
+        """Rise to SAFE_Z and travel to the rack holding the next tip, then take
+        that tip by name. With two racks the next tip is not always in the first
+        one, and letting the API find it after a move to the wrong rack would
+        plan a low hop across the deck, past the Temperature Module."""
+        nxt = None
+        for rack in pip.tip_racks:
+            nxt = rack.next_tip()
+            if nxt is not None:
+                break
+        if nxt is None:
+            raise RuntimeError("Out of tips on the %s mount." % pip.mount)
+        pip.move_to(nxt.top(), minimum_z_height=SAFE_Z)
+        at[pip.mount] = nxt.parent
+        pip.pick_up_tip(nxt)
 
     def done(pip):
         if trash_well is not None:
@@ -750,15 +793,15 @@ def run(protocol: protocol_api.ProtocolContext):
     wait(p.incubation_min)
 
     # ---- 6. Delivery: one draw from the prep floor, one drop above the rim ------
-    say(">> 6. Delivering %.1f uL to %d well(s), one drop each"
-        % (DOSE_UL, n_dosed_wells))
+    say(">> 6. Delivering %.1f uL to %d well(s), one drop each at %.1f mm, "
+        "fresh tip every time" % (DOSE_UL, n_dosed_wells, DELIVER_Z))
     for c in dosed:
-        pick(p20)
         for w in c["dests"]:
+            pick(p20)
             take(p20, c["prep"], DOSE_UL, floor_z)
-            p20.dispense(DOSE_UL, w.top(DELIVER_Z_FROM_TOP), rate=DISPENSE_RATE)
-            p20.blow_out(w.top(DELIVER_Z_FROM_TOP))
-        done(p20)
+            p20.dispense(DOSE_UL, w.bottom(DELIVER_Z), rate=DISPENSE_RATE)
+            p20.blow_out(w.bottom(DELIVER_Z))
+            done(p20)
     # The leftover working solution is discarded, so stop cooling an empty
     # rack rather than leave the block running after the run ends.
     module.deactivate()
