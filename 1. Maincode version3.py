@@ -56,7 +56,7 @@ FIRST_COLUMN, PREP_FIRST_COLUMN, ROWS_PER_BLOCK = 1, 1, 8
 # "bottom" heights are up from a well's floor; "top" heights are from its rim
 # (+ above, - below). The first three sit close to a hard surface or to cells:
 # re-measure before changing them.
-REMOVE_Z = 0.5           # above the cell-well floor when removing medium. Also
+REMOVE_Z = 1.0           # above the cell-well floor when removing medium. Also
                          # sets what stays behind: REMOVE_Z x floor area.
 PREP_FLOOR_Z = 2.0       # above the prep-well floor when drawing complexes. No
                          # cells there, so it can go lower. Jog it once.
