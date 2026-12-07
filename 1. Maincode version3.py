@@ -209,7 +209,7 @@ def run(protocol: protocol_api.ProtocolContext):
     rack300 = protocol.load_labware(TIPS_300, 6)
     module = protocol.load_module(TEMP_MODULE, TUBE_SLOT)
     chilled = module.load_labware(TUBE_RACK)      # siRNAs, at TEMP_C
-    # module.set_temperature(TEMP_C)
+    module.set_temperature(TEMP_C)
     rt = protocol.load_labware(RT_RACK, RT_SLOT)  # lipid and medium, ambient
     p300 = protocol.load_instrument(P300, P300_MOUNT, tip_racks=[rack300])
     p20 = protocol.load_instrument(P20, P20_MOUNT,
