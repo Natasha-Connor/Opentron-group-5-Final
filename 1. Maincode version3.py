@@ -58,7 +58,7 @@ FIRST_COLUMN, PREP_FIRST_COLUMN, ROWS_PER_BLOCK = 1, 1, 8
 # re-measure before changing them.
 REMOVE_Z = 0.5           # above the cell-well floor when removing medium. Also
                          # sets what stays behind: REMOVE_Z x floor area.
-PREP_FLOOR_Z = 1.0       # above the prep-well floor when drawing complexes. No
+PREP_FLOOR_Z = 2.0       # above the prep-well floor when drawing complexes. No
                          # cells there, so it can go lower. Jog it once.
 TUBE_FLOOR_Z = 1.0       # above a tube's floor. Higher than the plates on
                          # purpose: a tube mouth is only 8.69 mm across, and at
@@ -68,9 +68,9 @@ TUBE_FLOOR_Z = 1.0       # above a tube's floor. Higher than the plates on
                          # The shallowest tube in the run (Lipofectamine, 17.6 uL
                          # after its draw) stands about 6.5 mm, so the tip still
                          # reaches liquid here with room to spare.
-MIN_Z = 1.0              # lowest aim anywhere else
+MIN_Z = 2.0              # lowest aim anywhere else
 SUBMERGE = 2.0           # how far under the liquid surface the tip aims
-DISPENSE_FROM_TOP = -3.0     # just inside the rim, for medium added from above
+DISPENSE_FROM_TOP = -2.0     # just inside the rim, for medium added from above
 DELIVER_Z = 5.0          # above the cell-well floor, where the dose is let go.
                          # Inside the well, not over the rim: from the rim a
                          # 20 uL drop falls ~10 mm and can break up or catch the
