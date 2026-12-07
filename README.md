@@ -3,12 +3,15 @@ Introduction of genetic material by transfection for in-vitro cell manipulation
 # Authors
 - **Hyejeong Kang** 
 - **Sonam** 
-- **Natasha**
+- **Natasha Connor**
 # Table of contents
 # Overview
 This project adapts a siRNA transfection workflow for automated use in a 96-well plate on the Opentrons OT-2. The volumes are scaled down tenfold while keeping the concentration. Each well contains 100 µL of culture medium and receives 20 µL of siRNA-Lipofectamine complex mixture.
 
 The 10 µM siRNA solution and Lipofectamine were diluted separately in Opti-MEM at a volume ratio of 1:50. The two solutions were combined in equal volumes and incubated for 20 min at room temperature. 20 µL of the siRNA-Lipofectamine solution was added to each well containing 100 µL of culture medium for transfection.
+
+# Introducing user-controlled variables
+Dr Weinert described the conditions that may vary between experiments and we adapted the protocol code to cover these possibilities. Through the Opentron user interface, the user can choose the number of siRNA conditions, types of controls, number of replicates, and whether or not to replace the cell growth medium. 
 
 # Optimisation Workflow
 ### 1. Dispense Height and Tip Reuse (Code B)
@@ -29,6 +32,16 @@ This tested if liquid from the receiving wells was carried back into the source 
 
 The OT-2 dispensed 20 µL of clear buffer from one source well into 4 separate wells containing 100 µL of fluorescein each. Fluorescence was measured in the initially clear source wells after the 4 transfers. A4 and B4 had only buffers, which served as blanks.
 
+### 3. Improving small pipetting precision
+To improve pipetting precision, we tested how four variables affected 1µL accuracy. We pipetted 1µL fluorescein dye using all combinations of variables four times, using 64 wells that were pre-filled with 49µL of PBS.
 
+We created eight large, unmeasured comparison comprising 4µL fluorescein and 196µL PBS . We created two 50µL subsets of each, resulting in 16 50µL wells - 'comparison wells'. We expected these comparison wells, with minimum pipetted volume being four times that of the test wells, to have a more reliable 1:49 fluorescein/PBS ratio.
+
+Variables:
+  - Aspiration speed: 0.1, 0.5 (ratio of p20 pipette standard speed)
+  - Dispensing speed: 0.1, 0.5 (ratio of p20 pipette standard speed)
+  - Dispensing height: 1mm, 2mm (distance from well bottom)
+  - Pre-wetting pipette: Yes, No (aspirating and dispensing 5µL fluorescein / siRNA once before aspirating 1µL)
+    
 ## Adapting and Customising the Framework
 
