@@ -64,7 +64,7 @@ EXPECTED_BLANKS = 4
 EXPECTED_REFERENCES = 8
 EXPECTED_RUNS_PER_COMBO = 3            # per height x tip policy
 
-DELIVER_SOURCE_Z = 0.5       # mm above the source (fluorescein) well floor; stays submerged down to 42.4 uL
+DELIVER_SOURCE_Z = 1       # mm above the source (fluorescein) well floor; stays submerged down to 42.4 uL
 DELIVER_ASPIRATE_RATE = 0.4
 DELIVER_DISPENSE_RATE = 0.5
 
