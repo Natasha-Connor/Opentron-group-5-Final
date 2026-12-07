@@ -35,13 +35,21 @@ The OT-2 dispensed 20 µL of clear buffer from one source well into 4 separate w
 ### 3. Improving small pipetting precision
 To improve pipetting precision, we tested how four variables affected 1µL accuracy. We pipetted 1µL fluorescein dye using all combinations of variables four times, using 64 wells that were pre-filled with 49µL of PBS.
 
-We created eight large, unmeasured comparison comprising 4µL fluorescein and 196µL PBS . We created two 50µL subsets of each, resulting in 16 50µL wells - 'comparison wells'. We expected these comparison wells, with minimum pipetted volume being four times that of the test wells, to have a more reliable 1:49 fluorescein/PBS ratio.
+We created eight large, unmeasured comparison comprising 4µL fluorescein and 196µL PBS . We created two 50µL subsets of each, resulting in 16 50µL wells - 'comparison wells'. We expected these comparison wells, with minimum pipetted volume being four times that of the test wells, to have a more reliable 1:49 fluorescein/PBS ratio. The two subsets of each large well are technical replicates, but they also help account for the possibility of unevenly-distributed fluorescein within the large wells.
 
 Variables:
-  - Aspiration speed: 0.1, 0.5 (ratio of p20 pipette standard speed)
-  - Dispensing speed: 0.1, 0.5 (ratio of p20 pipette standard speed)
-  - Dispensing height: 1mm, 2mm (distance from well bottom)
-  - Pre-wetting pipette: Yes, No (aspirating and dispensing 5µL fluorescein / siRNA once before aspirating 1µL)
+  - **Aspiration speed:** 0.1, 0.5 (ratio of p20 pipette standard speed)
+  - **Dispensing speed:** 0.1, 0.5 (ratio of p20 pipette standard speed)
+  - **Dispensing height:** 1mm, 2mm (distance from well bottom)
+  - **Pre-wetting pipette:** Yes, No (aspirating and dispensing 5µL fluorescein / siRNA once before aspirating 1µL)
+
+Unlike the comparison wells, the test well dispensing did not include blow-out. This was to both avoid splashes and measure the accuracy of the the variables more closely, as blow-outs may blunt the effect of liquid remaining inside the pipette enough to make it not visible within the small data sample.
+
+The two subsets of one large mixing well were anomalous, showing the same fluorescence as PBS, and these were excluded from the data analysis. The comparison wells had higher mean fluorescence than the test wells.
+
+Three variables had a P Value below 0.05: pre-wetting the tip (0.000), dispense height (0.008), and aspiration speed (0.022). Contrary to our expectations, wells filled with a pre-wetted tip were less fluorescent. Faster aspiration and higher dispensing height were both associated with slightly higher fluorescence.
+
+There were several limitations of this experiment. The mixing speed was slow, and the pipette tip aspirated fluorescein from deep inside the reservoir. We expect the effects of these to be evenly distributed across the test wells, and thereby unlikely to influence the variable patterns. 
     
 ## Adapting and Customising the Framework
 
