@@ -159,7 +159,7 @@ def run(protocol):
     p300.pick_up_tip()
     for well, vol in buffer_fill:
         p300.aspirate(vol, reservoir["A7"].bottom(RESERVOIR_MM),rate=0.5)           # from reservoir A7
-        p300.dispense(vol, cell[well].top(PREP_Z))                         # 3 mm below the rim
+        p300.dispense(vol, cell[well].top(PREP_Z))                         # 4 mm below the rim
         p300.blow_out(cell[well].top(PREP_Z))
     p300.drop_tip()
 
@@ -168,7 +168,7 @@ def run(protocol):
     p300.pick_up_tip()                                                     # new tip
     for well, vol in dye_fill:
         p300.aspirate(vol, reservoir["A1"].bottom(RESERVOIR_MM))           # from reservoir A1
-        p300.dispense(vol, source[well].top(PREP_Z))                       # 3 mm below the rim
+        p300.dispense(vol, source[well].top(PREP_Z))                       # 4 mm below the rim
         p300.blow_out(source[well].top(PREP_Z))
     p300.drop_tip()
 
