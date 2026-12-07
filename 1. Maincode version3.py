@@ -70,7 +70,7 @@ TUBE_FLOOR_Z = 1.0       # above a tube's floor. Higher than the plates on
                          # reaches liquid here with room to spare.
 MIN_Z = 1.0              # lowest aim anywhere else
 SUBMERGE = 2.0           # how far under the liquid surface the tip aims
-DISPENSE_FROM_TOP = -2.0     # just inside the rim, for medium added from above
+DISPENSE_FROM_TOP = -3.0     # just inside the rim, for medium added from above
 DELIVER_Z = 5.0          # above the cell-well floor, where the dose is let go.
                          # Inside the well, not over the rim: from the rim a
                          # 20 uL drop falls ~10 mm and can break up or catch the
