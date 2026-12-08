@@ -559,7 +559,7 @@ def run(protocol: protocol_api.ProtocolContext):
     say("=" * 70)
     
   ###################################################################
-    # helpers
+    ### helpers
     # When moving and changing tips the robot cannot see obstacles
     # so whenever a pipette moves to a different labware it goes to SAFE_Z first 
     # it doesn't hit the tall temperature module on the way
