@@ -571,8 +571,6 @@ def run(protocol: protocol_api.ProtocolContext):
             at[pip.mount] = w.parent
 
     def pick(pip):
-        """Take the next tip by name, rising to SAFE_Z first. Letting the API
-        find it could plan a low hop past the Temperature Module."""
         nxt = None
         for rack in pip.tip_racks:
             nxt = rack.next_tip()
@@ -594,12 +592,11 @@ def run(protocol: protocol_api.ProtocolContext):
         if minutes > 0:
             protocol.delay(minutes=minutes)
 
-    # How deep the tip goes when pipetting. It flat wells and the reservoir. 
-    # The tip goes 2mm under the liquid surface, worked out from how much liquid is left
+    # How deep the tip goes when pipetting. 
+    # It flat wells and the reservoir the tip goes 2mm under the liquid surface, worked out from how much liquid is left
     # so the pipette goes lower as the liquid is used
-    # In tubes the height is fixed because the pointed bottom makes this calculation unreliable
+    # In tubes, the height is fixed because the pointed bottom makes this calculation unreliable
     def flat_z(ul, floor_area):
-        """Flat wells and channels: SUBMERGE under the surface, never below MIN_Z."""
         return MIN_Z if ul <= 0 else max(MIN_Z, ul / floor_area - SUBMERGE)
 
     def prep_z(ul):
@@ -609,23 +606,19 @@ def run(protocol: protocol_api.ProtocolContext):
         return flat_z(ul, res_area)
 
     def tube_z(ul):
-        """A tube, P300: wider tip, so it must stay higher up the cone."""
         return TUBE_FLOOR_Z
 
     def tube_z20(ul):
-        """A tube, P20: slim tip, reaches the last of a 20 uL stock."""
         return TUBE_FLOOR_Z_P20
 
     def floor_z(ul):
-        """Complexes: always drawn from the floor of the prep well."""
         return PREP_FLOOR_Z
 
-# When aspirating and dispensing the robot cannot see so the code keeps count of the volume in each well and tube 
-# It uses this to set the tip depth.
-# The liquid is dispensed under the surface.
-# Tips are not pre wetted but new tip is used for each transfer, so any error is the same for every condition
+   # When aspirating and dispensing the robot cannot see so the code keeps count of the volume in each well and tube 
+   # It uses this to set the tip depth.
+   # The liquid is dispensed under the surface.
+   # Tips are not pre wetted but new tip is used for each transfer, so any error is the same for every condition
     def take(pip, w, volume, z, rate=ASPIRATE_RATE, touch=True):
-        """Aspirate, then touch off the wall to shed the outside drop."""
         after = level[w] - volume
         if after < -0.05:
             raise RuntimeError("%s: asked for %.2f uL, %.2f left."
@@ -638,28 +631,23 @@ def run(protocol: protocol_api.ProtocolContext):
         level[w] = after
 
     def give(pip, w, volume, z, rate=ASPIRATE_RATE, push_out=0):
-        """Dispense under the surface the well will have afterwards, so the
-        liquid is laid in, not dropped through air. push_out sheds a drop too
-        small to fall off by itself; 0 wherever the tip ends up submerged."""
         after = level[w] + volume
         hop(pip, w)
         pip.dispense(volume, w.bottom(z(after)), rate=rate, push_out=push_out)
         level[w] = after
-
+        
+    # Finds the first reservoir channel that still has enough liquid
     def first_with(pool, volume):
-        """The first reservoir channel that still has `volume` above its dead volume."""
         return next((w for w in pool if level[w] - res_dead >= volume - 0.05), None)
 
+    # Splits a big volume into equal volumes that pipette can pipette
     def split_equal(volume, cap):
-        """Split a volume into equal parts no bigger than `cap`."""
         if volume <= 0:
             return []
         n = max(1, int(math.ceil(volume / cap)))
         return [volume / n] * n
 
     def bulk(pip, dest, volume, pool):
-        """Reservoir to well, released inside the rim without touching the
-        liquid, so one tip can serve many wells."""
         for this in split_equal(volume, P300_CAP):
             src = first_with(pool, this)
             if src is None:
@@ -672,8 +660,6 @@ def run(protocol: protocol_api.ProtocolContext):
                 level[dest] += this
 
     def mix_strokes(pip, w, stroke, low_z, high_z, fast_uls):
-        """The run's one mixing pattern: MIX_FAST_N strokes at fast_uls, then
-        MIX_SLOW_N at MIX_SLOW_ULS. Draws at low_z, returns at high_z."""
         if stroke < P300_MIN:
             return
         hop(pip, w)
@@ -683,38 +669,26 @@ def run(protocol: protocol_api.ProtocolContext):
                 pip.aspirate(stroke, w.bottom(low_z), rate=r)
                 pip.dispense(stroke, w.bottom(high_z), rate=r, push_out=0)
 
+    # Mixes half the volume in the well or no more than 80% of pipette's capacity.
     def half_stroke(pip, w):
-        """Half the vessel, or as much as the pipette can take."""
         return min(level[w] * 0.5, (pip.max_volume - 0.5) * 0.8)
 
     # When mixing: 2 fast -> slow in final
     def mix_prep(pip, w):
-        """Step 1c: distribute the siRNA through its Opti-MEM. Draws low and
-        returns just under the surface, so each stroke turns the whole well
-        over rather than stirring one spot."""
         high = max(MIX_PREP_Z + 0.5, level[w] / prep_area - 0.5)
         mix_strokes(pip, w, mix_stroke, MIX_PREP_Z, high, MIX_FAST_ULS)
 
     def mix_master(pip, w):
-        """Step 3: the lipid master mix, taken and returned at TUBE_FLOOR_Z.
-        No height arithmetic needed - half of even the smallest mix tube still
-        stands far above the tip."""
         mix_strokes(pip, w, half_stroke(pip, w), TUBE_FLOOR_Z, TUBE_FLOOR_Z,
                     MIX_FAST_ULS)
 
     def mix_complex(pip, w):
-        """Step 4: the two arms just met, so this is the only mix that can
-        shear what it is mixing. Floor to surface, fast strokes at about the
-        pipette's default instead of above it."""
         mix_strokes(pip, w, half_stroke(pip, w), prep_z(0), prep_z(level[w]),
                     MIX_COMPLEX_FAST_ULS)
         
     # Medium is changed one column at a time so the cells do not dry out. 
     # Each column uses one tip to remove old medium and a new tip to add fresh medium.
     def change_medium():
-        """Column by column: drain to waste, refill, move on. Draining the whole
-        plate first would leave the first wells near dry for ~14 min. Two tips
-        per column: one that touched spent medium never nears the reservoir."""
         for col in sorted(cols_in_use):
             col_wells = cols_in_use[col]
             pick(p300)
@@ -729,9 +703,7 @@ def run(protocol: protocol_api.ProtocolContext):
                     hop(p300, bin_)
                     p300.dispense(this, bin_.top(-5.0), rate=BULK_RATE)
                     p300.blow_out(bin_.top(-5.0))
-                    # A blow-out leaves the plunger past bottom; the next
-                    # aspirate would otherwise reset it over the CELL well,
-                    # which looks like two aspirations. Reset it here.
+    # Reset the plunger here, otherwise it resets over the cell well on the next aspirate.
                     p300.prepare_to_aspirate()
                     level[bin_] += this
             done(p300)
