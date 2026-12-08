@@ -32,9 +32,11 @@ P300, P300_MOUNT = "p300_single_gen2", "left"
 P20, P20_MOUNT = "p20_single_gen2", "right"
 
 ###################################################################
-# Location of each starting liquid. Extra positions (TUBE_MIX_POSITIONS) 
-# are reserved for the lipid master mix, depending on how many siRNA 
-# conditions / replicates the user chooses.
+# Location of each starting liquid. 
+# Extra positions (TUBE_MIX_POSITIONS) are reserved for the lipid master mix,
+# depending on how many siRNA conditions / replicates the user chooses.
+# The growth medium and Opti-MEM are kept in the same resevoir at
+# opposite ends. Waste is kept in a separate reservoir with six reserved positions.
 SIRNA_POSITIONS = ["A1", "A2", "A3", "A4", "A5", "A6",
                    "B1", "B2", "B3", "B4", "B5", "B6",
                    "C1", "C2", "C3", "C4", "C5", "C6",
@@ -42,17 +44,12 @@ SIRNA_POSITIONS = ["A1", "A2", "A3", "A4", "A5", "A6",
 TUBE_SCRAMBLED = "D6"
 TUBE_LIPO = "A1"
 TUBE_MIX_POSITIONS = ["A2", "A4", "A5", "A6"]
-
 GROWTH_CHANNELS, OPTIMEM_CHANNELS = ["A1", "A2"], ["A12", "A11"]
-
-# Waste spread over six channels: one channel taking it all would fill up
-# to where the tip dispenses.
 WASTE_CHANNELS = ["A%d" % i for i in range(1, 7)]
 
 FIRST_COLUMN, PREP_FIRST_COLUMN, ROWS_PER_BLOCK = 1, 1, 8
 
-# ---- Heights (mm). The first four sit near cells or a hard surface: jog
-# them before changing. ------------------------------------------------
+# Heights(mm)
 REMOVE_Z = 1.0
 PREP_FLOOR_Z = 2.0
 # The step-1 mix draws from here and returns near the surface, turning the
@@ -100,8 +97,6 @@ EXCHANGE_UL = 60.0
 
 EXCESS = 1.15
 TUBE_DEAD = 15.0
-# A flat plate's stated volume is a convention: the Costar 3370 is called
-# 200 uL but is 10.67 mm deep, ~340 uL to the brim. Work from the depth.
 PREP_FILL_FRACTION = 0.8
 RESERVOIR_DEAD = 500.0
 RESERVOIR_FILL_MAX = 14000.0
@@ -111,9 +106,7 @@ TUBE_LOAD_STEP = 5.0
 P20_MIN, P20_CAP = 1.0, 19.5
 P300_MIN, P300_CAP = 20.0, 299.5
 
-# ---- Speeds. A `rate` multiplies the pipette's OWN default, and the two
-# differ: P20 7.56 uL/s, P300 92.86 uL/s (12.3x). So one multiplier is two
-# speeds. Where a real speed is wanted, set uL/s and let rate_for convert.
+# Speeds as ratios of the pipettes' standard speeds.
 ASPIRATE_RATE = 0.4
 BULK_RATE = 1.0
 DISPENSE_RATE = 0.5
