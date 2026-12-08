@@ -328,12 +328,17 @@ def run(protocol: protocol_api.ProtocolContext):
     # Maximum volume of preparation plate wells
     prep_max = round(prep_area * prep["A1"].depth * PREP_FILL_FRACTION, 1)
 
-    # Maximum number of conditions that can be contained within a mixing tube
+    # Calculates maximum number of conditions that can be accounted for within
+    # a mixing tube. It uses this to determine the number of mixing tubes required
+    # and assigns them a position in the mixing tube rack.
     per_mix_tube = max(1, int((tube_max - TUBE_DEAD) // (arm_ul * EXCESS)))
     n_mix_tubes = int(math.ceil(len(dosed) / float(per_mix_tube)))
     mix_tubes = [rt[n] for n in
                  TUBE_MIX_POSITIONS[:max(1, min(n_mix_tubes,
                                                 len(TUBE_MIX_POSITIONS)))]]
+
+
+    # Evenly distributes and assigns the dosed conditions across the in-use mixing tubes.
     per_tube_even = int(math.ceil(len(dosed) / float(len(mix_tubes))))
     for i, c in enumerate(dosed):
         c["mix"] = mix_tubes[min(i // per_tube_even, len(mix_tubes) - 1)]
