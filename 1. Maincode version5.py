@@ -10,7 +10,9 @@ metadata = {
     "protocolName": "siRNA transfection, 96-well high throughput",
     "author": "Team 5, MRes SSB 2026",
 }
-##################################################################
+###################################################################
+# PART 1: SETTINGS
+###################################################################
 # Defining the labware. Our code is conducted using a single P20 and 
 # P300 pipette. We include two P20 tip racks to accomodate 20 siRNA
 # conditions with 4 replicates, which would use 110 P20 tips.
@@ -117,7 +119,8 @@ TEMP_C = 10 #This is the temperature the siRNA is held at. It is a compromise
 # required for the temperature module to bring it to this temperature.
 
 ######################################################
-# User interface
+# PART 2: User interface
+####################################################### 
 # This is the screen that comes up in the Opentron app when the user starts to 
 # run the code. It lets them choose the parameters they want: number of siRNAs,
 # number of replicates for each siRNA condition, lipid standing duration, complex
