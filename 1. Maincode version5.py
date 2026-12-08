@@ -47,7 +47,7 @@ TUBE_MIX_POSITIONS = ["A2", "A4", "A5", "A6"]
 GROWTH_CHANNELS, OPTIMEM_CHANNELS = ["A1", "A2"], ["A12", "A11"]
 WASTE_CHANNELS = ["A%d" % i for i in range(1, 7)] # This creates a list of A1 to A6
 FIRST_COLUMN, PREP_FIRST_COLUMN, ROWS_PER_BLOCK = 1, 1, 8
-
+###################################################################
 # Heights(mm)
 REMOVE_Z = 1.0
 PREP_FLOOR_Z = 2.0
