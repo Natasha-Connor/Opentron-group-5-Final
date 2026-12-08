@@ -80,6 +80,11 @@ RESERVOIR_MIN_DEPTH = 3.0
 SAFE_Z = 140.0
 
 # ---- Volumes (uL).
+# The lipid master mix and the medium are made with 15% (EXCESS), since some could be left behind
+# which is TUBE_DEAD and RESERVOIR_DEAD 
+# A prep well is never filled past 80% of its depth (PREP_FILL_FRACTION)
+# The cells arrive in 100 uL (ARRIVAL_UL) and only 60 uL is exchanged (EXCHANGE_UL) so the cells 
+# do not die
 BATCH_WELLS = 10
 OPTIMEM_PER_WELL = 10.0
 SIRNA_PER_WELL = 0.2
@@ -363,7 +368,8 @@ def run(protocol: protocol_api.ProtocolContext):
     n_tips20 = len(sourced) + 1 + n_dosed_wells
 
     fold_weaker = 5.0 / max(sirna_draw, 0.01)
-    
+
+###################################################################
     # ---- PART 5: preflight. Refuse a run that cannot work, before the
     # robot touches cells. ---------------------------------------------
     checks = [
@@ -465,7 +471,7 @@ def run(protocol: protocol_api.ProtocolContext):
     if problems:
         raise RuntimeError("Configuration problems:\n  - " + "\n  - ".join(problems))
 
-  ###################################################################
+###################################################################
     ### Shows what to load
     # This prints instructions in the Opentron before the run starts,
     # so the user knows what to load in each slot and how much. The volumes
