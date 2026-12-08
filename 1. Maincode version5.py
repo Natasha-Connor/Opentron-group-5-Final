@@ -358,6 +358,7 @@ def run(protocol: protocol_api.ProtocolContext):
     n_tips20 = len(sourced) + 1 + n_dosed_wells
 
     fold_weaker = 5.0 / max(sirna_draw, 0.01)
+    
     # ---- PART 5: preflight. Refuse a run that cannot work, before the
     # robot touches cells. ---------------------------------------------
     checks = [
@@ -459,8 +460,13 @@ def run(protocol: protocol_api.ProtocolContext):
     if problems:
         raise RuntimeError("Configuration problems:\n  - " + "\n  - ".join(problems))
 
-    # ---- PART 6: bench sheet. Every position carries its slot, because
-    # four labware here have a well called A1. ----------------------------
+  ###################################################################
+    ### Shows what to load
+    # This prints instructions in the Opentron before the run starts,
+    # so the user knows what to load in each slot and how much. The volumes
+    # change depending on what's chosen, so they are calculated each time
+    # We print the plate map and a summary of the run.
+    # Every tube is labelled with its slot (e.g S7:A1) because four labware have well called A1
     say("=" * 70)
     say("%d conditions x %d replicate(s) = %d wells, %.1f uL dose%s"
         % (n_cond, reps, n_wells, DOSE_UL,
@@ -471,6 +477,7 @@ def run(protocol: protocol_api.ProtocolContext):
         if c["cold"]:
             say("  S%d:%-3s %s, %.0f uL" % (c["slot"], c["source"], c["name"],
                                             sirna_load))
+    # Tubes to load in the cold block and the room teperature tube rack
     say("LOAD, ROOM-TEMPERATURE rack slot %d  (Lipofectamine is never chilled)"
         % RT_SLOT)
     say("  S%d:%-3s neat Lipofectamine, %.0f uL" % (RT_SLOT, TUBE_LIPO, lipo_load))
@@ -483,6 +490,7 @@ def run(protocol: protocol_api.ProtocolContext):
             "%.0f uL for %d condition(s)"
             % (RT_SLOT, t.well_name, i + 1, len(mix_tubes), mix_fill[i],
                mix_served[i]))
+    # Reservoir volumes and what needs to start empty
     say("LOAD, reservoir slot 5")
     if p.do_medium_change:
         for w in growth_wells:
@@ -495,6 +503,7 @@ def run(protocol: protocol_api.ProtocolContext):
     else:
         say("EMPTY: prep plate S2. No medium change, so nothing to waste.")
     say("       Cells S1 arrive in %.0f uL." % ARRIVAL_UL)
+    # Plate map: which condition goes in which well
     say("PLATE MAP, slot 1  (number = condition, . = unused)")
     grid = {w.well_name: c["number"] for c in conditions for w in c["dests"]}
     say("     " + " ".join("%3d" % i for i in range(1, n_cols + 1)))
@@ -506,6 +515,7 @@ def run(protocol: protocol_api.ProtocolContext):
             % (c["number"], c["name"],
                c["prep"].well_name if c["prep"] else "-",
                ", ".join(w.well_name for w in c["dests"])))
+    # Summary of the run so the volumes can be checked before starting
     if p.do_medium_change:
         say("Medium change: %.0f uL off and %.0f uL fresh back, per well, column "
             "by column. Surface falls to %.0f uL; REMOVE_Z holds ~%.0f uL below "
@@ -542,12 +552,13 @@ def run(protocol: protocol_api.ProtocolContext):
            final_well_ul / cells_area, DELIVER_Z))
     say("Tips: %d P20, %d P300." % (n_tips20, n_tips300))
     say("=" * 70)
-
-    # ---- PART 7: helpers ---------------------------------------------
-    # `at` remembers which labware each pipette is over. Only a move to
-    # different labware can hit something, so only that one rises to SAFE_Z.
-    at = {}
-
+    
+  ###################################################################
+    # helpers
+    # When moving and changing tips the robot cannot see obstacles
+    # so whenever a pipette moves to a different labware it goes to SAFE_Z first 
+    # it doesn't hit the tall temperature module on the way
+    
     def hop(pip, w):
         if at.get(pip.mount) is not w.parent:
             pip.move_to(w.top(), minimum_z_height=SAFE_Z)
@@ -577,6 +588,10 @@ def run(protocol: protocol_api.ProtocolContext):
         if minutes > 0:
             protocol.delay(minutes=minutes)
 
+    # How deep the tip goes when pipetting. It flat wells and the reservoir. 
+    # The tip goes 2mm under the liquid surface, worked out from how much liquid is left
+    # so the pipette goes lower as the liquid is used
+    # In tubes the height is fixed because the pointed bottom makes this calculation unreliable
     def flat_z(ul, floor_area):
         """Flat wells and channels: SUBMERGE under the surface, never below MIN_Z."""
         return MIN_Z if ul <= 0 else max(MIN_Z, ul / floor_area - SUBMERGE)
@@ -598,6 +613,7 @@ def run(protocol: protocol_api.ProtocolContext):
     def floor_z(ul):
         """Complexes: always drawn from the floor of the prep well."""
         return PREP_FLOOR_Z
+
 
     def take(pip, w, volume, z, rate=ASPIRATE_RATE, touch=True):
         """Aspirate, then touch off the wall to shed the outside drop."""
