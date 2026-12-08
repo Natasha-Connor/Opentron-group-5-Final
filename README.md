@@ -9,7 +9,7 @@ Introduction of genetic material by transfection for in-vitro cell manipulation
 This project adapts a siRNA transfection workflow for 12 wells for automated use in a 96-well plate on the Opentrons OT-2. 
 
 The reference protocol is:
-1) Use a 100 uM siRNA working solution. The siRNA is diluted at a ratio of 2 uL siRNA to 100 µL Opti-MEM.
+1) Use a 100 uM siRNA working solution. The siRNA is diluted at a ratio of 2  uLsiRNA to 100 µL Opti-MEM.
 2) Prepare the Lipofectamine 2000 dilution separately in Opti-MEM with the same siRNA ratio and incubate for 5min at room temperature.
 3) Combine equal volumes of the siRNA and Lipofectamine dilutions and incubate for 20min at room temperature.
 4) Transfect 200uL into different areas of one well in a 12 well plate
@@ -73,7 +73,7 @@ At each dispense height, the OT‑2 transferred 20 µL of fluorescein into 4  we
 
 Figure 1. Receiving plate layout for the fluorescein delivery assay. Each group of 4 wells represents 4 dispenses at the indicated height, using either a fresh tip per well (f) or one tip across all four wells (r). B indicates buffer-only blanks.
 
-### 2. Dispensing at 5mm after pre-wetting 20ul (Code C)
+### 2. Dispensing at 5mm after pre-wetting 20 uL (Code C)
 This tested if liquid from the receiving wells was carried back into the source well when the same tip was reused to dispense the same siRNA–Lipofectamine mixture into multiple wells. At 4.5 and 5.5 mm, the hanging drop could merge with the receiving liquid while the tip stayed above the surface. This allowed us to test if contact between the drop and the liquid could lead to carryback to the source wells. The 3.0 mm positive control modelled direct contact between the tip and the culture medium before the tip returned to aspirate more siRNA-Lipofectamine mixture. Even small volumes of culture medium carried back over repeated transfers could accumulate in the source well, potentially diluting the siRNA-Lipofectamine mixture and reducing the amount of siRNA delivered to later wells.
 
 The OT-2 dispensed 20 µL of clear buffer from one source well into 4 separate wells containing 100 µL of fluorescein each. Fluorescence was measured in the initially clear source wells after the 4 transfers. A4 and B4 had only buffers, which served as blanks.
