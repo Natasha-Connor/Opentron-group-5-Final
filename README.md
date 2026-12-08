@@ -55,6 +55,17 @@ P300 Gen2 on the left and the P20 Gen2 on the right.
 
 [picture]
 
+## Problems and solving them
+- Small-volume pipetting: Reducing the 12 well protocol down tenfold gave 0.2 uL of 100 uM siRNA per well. To avoid pipetting 0.2 uL directly, the robot prepares a batch using 2 uL of 10 µM siRNA in 100 uL of Opti-MEM, preserving the original dilution ratio.
+- Tip clearance in the reagent tubes: The tubes limited how far the tips could reach. The script sets aspiration at 1 mm above the tube floor for the P20 and 2 mm for the wider P300 tip.
+- Temperature Module clearance: Pipette is lifted to 140 mm above the deck when moving between labware to not hit the temperaure module
+- Master-mix capacity: Larger runs need more master mix so there needs to be more than one tube. The code calculates how many tubes are needed and prints the volume for each.
+- Medium exchange: The robot removes and replaces media one column at a time, limiting how long wells sit at 40 uL media.
+
+## Future work
+- Test the protocol with cells and compare knockdown and well to well variability with manual transfection. The dye runs looked at liquid handling, and knockdown remains to be measured.
+- Check if using a multichannel pipette could shorten the medium exchange step.
+
 # Optimisation Workflow
 ### 1. Dispense Height and Tip Reuse (Code B)
 
