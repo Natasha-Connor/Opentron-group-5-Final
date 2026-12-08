@@ -83,7 +83,7 @@ SAFE_Z = 140.0
 # ---- Volumes (uL).
 # The lipid master mix and the medium are made with 15% (EXCESS), since some could be left behind
 # which is TUBE_DEAD and RESERVOIR_DEAD 
-# A prep well is never filled past 80% of its depth (PREP_FILL_FRACTION)
+# A prep well is never filled past 80% of its depth (PREP_FILL_FRACTION) #######################################################
 # The cells arrive in 100 uL (ARRIVAL_UL) and only 60 uL is exchanged (EXCHANGE_UL) so the cells 
 # do not die
 BATCH_WELLS = 10
@@ -629,7 +629,7 @@ def run(protocol: protocol_api.ProtocolContext):
     # How deep the tip goes when pipetting. 
     # It flat wells and the reservoir the tip goes 2mm under the liquid surface, worked out from how much liquid is left
     # so the pipette goes lower as the liquid is used
-    # In tubes, the height is fixed because the pointed bottom makes this calculation unreliable
+    # In tubes, the height is fixed because the pointed bottom so this cannot be calculated
     def flat_z(ul, floor_area):
         return MIN_Z if ul <= 0 else max(MIN_Z, ul / floor_area - SUBMERGE)
 
@@ -651,7 +651,7 @@ def run(protocol: protocol_api.ProtocolContext):
    # When aspirating and dispensing the robot cannot see so the code keeps count of the volume in each well and tube 
    # It uses this to set the tip depth.
    # The liquid is dispensed under the surface.
-   # Tips are not pre wetted but new tip is used for each transfer, so any error is the same for every condition
+   # Tips are not pre-wetted, but a new tip is used for each transfer, so any error is the same for every condition
     def take(pip, w, volume, z, rate=ASPIRATE_RATE, touch=True):
         after = level[w] - volume
         if after < -0.05:
@@ -703,7 +703,7 @@ def run(protocol: protocol_api.ProtocolContext):
                 pip.aspirate(stroke, w.bottom(low_z), rate=r)
                 pip.dispense(stroke, w.bottom(high_z), rate=r, push_out=0)
 
-    # Mixes half the volume in the well or no more than 80% of pipette's capacity.
+    # Mixes half the volume in the well or no more than 80% of pipette's capacity. #######################################################
     def half_stroke(pip, w):
         return min(level[w] * 0.5, (pip.max_volume - 0.5) * 0.8)
 
@@ -745,6 +745,8 @@ def run(protocol: protocol_api.ProtocolContext):
             for w in col_wells:
                 bulk(p300, w, topup_ul, growth_wells)
             done(p300)
+###################################################################     
+    ###  Running the protocol
 
 
 ###################################################################
@@ -752,21 +754,11 @@ def run(protocol: protocol_api.ProtocolContext):
 ###################################################################
 
     if p.do_medium_change:
-    # ---- PART 8: the only part that moves the robot -------------------
         say(">> 0. Medium change, column by column")
         change_medium()
 
-    # ---- 1. The siRNA arms: Opti-MEM first, siRNA into it, then mix ----------
-    # Opti-MEM goes in FIRST. 2 uL shaken off a dry tip onto dry plastic is
-    # unreliable - tip and well are both hydrophobic, so part of the drop rides
-    # back up with the tip. Dispensed under 100 uL of standing Opti-MEM it wicks
-    # off cleanly. Distributing it is then the P300 mix's job, which it does
-    # better than the incoming stream ever did.
-    #
-    # TIPS: ONE P300 tip pours every well's Opti-MEM, because bulk() releases it
-    # inside the rim without touching liquid. The siRNA gets a fresh P20 tip per
-    # condition. The MIX gets a fresh P300 tip per well - that tip goes down into
-    # the arm, so sharing it would carry one siRNA into the next.
+    # 1) Diluting siRNA
+    # 100uL Opti-MEM into prep well -> 2uL siRNA -> mix with new p300
     say(">> 1a. Opti-MEM into %d prep well(s), %.1f uL each, one tip"
         % (len(dosed), optimem_in_arm))
     pick(p300)
@@ -793,6 +785,8 @@ def run(protocol: protocol_api.ProtocolContext):
         mix_prep(p300, c["prep"])
         done(p300)
 
+    # 2) Diluting Lipofectamine
+    # Lipofectamine to Opti-MEM (2uL per condition) -> mixed -> incubated
     say(">> 2. Opti-MEM into %d master-mix tube(s), %.0f uL total"
         % (len(mix_tubes), optimem_in_mix))
     pick(p300)
@@ -817,6 +811,7 @@ def run(protocol: protocol_api.ProtocolContext):
     done(p300)
     wait(p.stand_min)
 
+    # 3) Lipofectamine added to siRNA -> mixed -> incubate
     say(">> 4. Combining, %.1f uL into each of %d condition(s), then mixed "
         "%d x at %.0f uL/s and %d x at %.0f uL/s"
         % (arm_ul, len(dosed), MIX_FAST_N, MIX_COMPLEX_FAST_ULS,
@@ -830,7 +825,9 @@ def run(protocol: protocol_api.ProtocolContext):
         done(p300)
 
     wait(p.incubation_min)
-
+    
+    # 4) Transfection
+    # 20uL into each well, fresh tip everytime
     say(">> 6. Delivering %.1f uL to %d well(s), one drop each at %.1f mm, "
         "fresh tip every time" % (DOSE_UL, n_dosed_wells, DELIVER_Z))
     for c in dosed:
