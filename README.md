@@ -28,6 +28,7 @@ All heights are measured from the well floor.
 At each dispense height, the OT‑2 transferred 20 µL of fluorescein into 4  wells containing buffer, using a fresh tip per well or one tip for all transfers. We used fluorescence to compare dye delivery and calculated the coefficient of variation (CV) across the receiving wells in each run to compare dispensing consistency across heights and between fresh and reused tips. 
 
 ![Receiving plate layout for Code B](./CodeB_plate%20design.JPG)
+
 Figure 1. Receiving plate layout for the fluorescein delivery assay. Each group of 4 wells represents 4 dispenses at the indicated height, using either a fresh tip per well (f) or one tip across all four wells (r). B indicates buffer-only blanks.
 
 ### 2. Dispensing at 5mm after pre-wetting 20ul (Code C)
