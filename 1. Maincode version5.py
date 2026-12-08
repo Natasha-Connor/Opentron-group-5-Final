@@ -210,6 +210,11 @@ def run(protocol: protocol_api.ProtocolContext):
     tube_max = min(chilled["A1"].max_volume, rt["A1"].max_volume) # Finding the smaller value
     # of the maximum capacities of the two types of tubes used
 
+    # CONDITIONS
+    # We create a dictionary of siRNA conditions. 
+    
+    
+    
     conditions = [{"name": "siRNA-%02d" % (i + 1), "kind": "sirna",
                    "source": SIRNA_POSITIONS[i], "cold": True}
                   for i in range(p.n_sirna)]
