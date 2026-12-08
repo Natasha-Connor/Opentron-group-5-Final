@@ -460,7 +460,7 @@ def run(protocol: protocol_api.ProtocolContext):
         raise RuntimeError("Configuration problems:\n  - " + "\n  - ".join(problems))
 
     # ---- PART 6: bench sheet. Every position carries its slot, because
-    # four labware here have a well called A1. --------------------------
+    # four labware here have a well called A1. ----------------------------
     say("=" * 70)
     say("%d conditions x %d replicate(s) = %d wells, %.1f uL dose%s"
         % (n_cond, reps, n_wells, DOSE_UL,
