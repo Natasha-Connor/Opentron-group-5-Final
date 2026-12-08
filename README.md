@@ -6,9 +6,18 @@ Introduction of genetic material by transfection for in-vitro cell manipulation
 - **Natasha Connor**
 # Table of contents
 # Overview
-This project adapts a siRNA transfection workflow for 12 wells for automated use in a 96-well plate on the Opentrons OT-2. The volumes are scaled down tenfold while keeping the concentration. Each well contains 100 µL of culture medium and receives 20 µL of siRNA-Lipofectamine complex mixture.
+This project adapts a siRNA transfection workflow for 12 wells for automated use in a 96-well plate on the Opentrons OT-2. 
 
-The 10 µM siRNA solution and Lipofectamine were diluted separately in Opti-MEM at a volume ratio of 1:50. The two solutions were combined in equal volumes and incubated for 20 min at room temperature. 20 µL of the siRNA-Lipofectamine solution was added to each well containing 100 µL of culture medium for transfection.
+The reference protocol is:
+1) Use a 100 uM siRNA working solution. The siRNA is diluted at a ratio of 2 uL siRNA to 100 µL Opti-MEM.
+2) Prepare the Lipofectamine 2000 dilution separately in Opti-MEM with the same siRNA ratio and incubate for 5min at room temperature.
+3) Combine equal volumes of the siRNA and Lipofectamine dilutions and incubate for 20min at room temperature.
+4) Transfect 200uL into different areas of one well in a 12 well plate
+
+The volumes are scaled down for a 96-well plate which gives dilution 0.2uL in 10uL. Therefore, the siRNA dilution is prepared in batches using 2 uL of 10 uM siRNA working solution per 100 uL of Opti-MEM. This preserves the dilution ratio and avoids pipetting 0.2 uL of siRNA for each well. The original protocol distributes the siRNA-lipofectamine dropwise across several positions in each 12-well. For the smaller wells of a 96-well plate, Dr Weinert advised delivering the full 20 µL in one dispense at one position per well.
+
+
+
 
 # Introducing user-controlled variables
 Dr Weinert described the conditions that may vary between experiments and we adapted the protocol code to cover these possibilities. Through the Opentron user interface, the user can choose the number of siRNA conditions, types of controls, number of replicates, and whether or not to replace the cell growth medium. 
