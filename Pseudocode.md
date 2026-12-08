@@ -1,6 +1,22 @@
 # Pseudocode - Genetic manipulation of cells in high-throughput
 Code -
 ## Code A - Maincode
+High-level summary
+The code follows the following protocol: 
+Set-up:
+1. Opens a user-controlled interface allowing them to choose set various experimental parameters.
+2. Displays error messages if the entered values are beyond the protocol's range.
+3. Calculates aspiration volumes based on user values and rounds to integers.
+   
+Run:
+1. Chills siRNAs to 10 degrees C.
+2. If chosen by user, it removes and replaces growth medium in the 96 well plate.
+3. Mixes user-controlled numbers of siRNA conditions with Opti-MEM in a 96 well plate.
+4. Mixes Lipofectamine with Opti-MEM in a 1.5ml tube (volume dependent on user's choice of siRNA conditions and replicates).
+5. Pauses for a user-defined duration.
+6. Transfers the 
+
+
 ## Code B - Forward-Dye Delivery Test
 **Purpose**
 
