@@ -40,9 +40,6 @@ Before pipetting, the script checks that the selected conditions and replicates 
 5. Transfecting cells in slot 1. The P20 transfers 20 uL from each prep well to each assigned replicate well. It delivers the 2uL at one position, 3 mm above the well floor, using a fresh tip for every replicate. The untransfected control receives no transfection mixture.
 
 ## Initial labware setup
-
-[picture]
-
 P300 Gen2 on the left and the P20 Gen2 on the right. 
 1. Destination plate - Costar 3370 96-well plate with cells with 100 uL of culture medium
 2. Prep plate - empty Costar 3370 96-well plate for preparing the transfection siRNA-Lipofectamine
@@ -55,6 +52,8 @@ P300 Gen2 on the left and the P20 Gen2 on the right.
 9. Second 20 uL tip rack
 10. Empty
 11. Empty
+
+[picture]
 
 # Optimisation Workflow
 ### 1. Dispense Height and Tip Reuse (Code B)
