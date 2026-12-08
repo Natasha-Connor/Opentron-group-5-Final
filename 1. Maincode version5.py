@@ -55,9 +55,10 @@ PREP_FLOOR_Z = 2.0
 # The step-1 mix draws from here and returns near the surface, turning the
 # arm over rather than stirring one spot.
 MIX_PREP_Z = 1.0
-# A 1.5 mL tube is conical, but its definition calls it a plain cylinder,
-# so bottom(1) is 1 mm above the cone's APEX, where the bore is narrower
-# than a P300 tip - which is how tips got bent. Hence two floors.
+# The 1.5 mL tubes are pointed, but are defined as cylinders. 
+# When we followed the standard dimensions, the pipette tips did not have 
+# enough space around them when pipetting close to the floor to aspirate properly,
+# so we added an extra gap.
 TUBE_FLOOR_Z_P20 = 1.0
 TUBE_FLOOR_Z = 2.0
 MIN_Z = 2.0
@@ -79,20 +80,13 @@ RESERVOIR_MIN_DEPTH = 3.0
 # everything else is under 32 mm. 140 clears it; 147 is the API's ceiling.
 SAFE_Z = 140.0
 
-# ---- Volumes (uL). At x10 these are the client's own 12-well numbers:
-# 2 uL siRNA into 100 uL Opti-MEM, 2 uL lipid into 100, 204 uL complex. -
+# ---- Volumes (uL).
 BATCH_WELLS = 10
 OPTIMEM_PER_WELL = 10.0
 SIRNA_PER_WELL = 0.2
 REAGENT_PER_WELL = 0.2
 DOSE_UL = 20.0
 ARRIVAL_UL = 100.0
-# Off and back on, per well, so the well returns to its starting volume.
-# REMOVE_Z sets the ceiling, not the pipette: a cell well's floor is ~37
-# mm2, so at 1 mm about 37 of the 100 uL is out of reach and 63 uL is the
-# absolute most that can come off. More passes do not help - the FINAL
-# surface is what must stay above the tip. 55 leaves ~0.2 mm of margin.
-# For a bigger exchange lower REMOVE_Z: ~74 uL at 0.7 mm, ~81 at 0.5.
 EXCHANGE_UL = 60.0
 
 EXCESS = 1.15
@@ -127,7 +121,9 @@ TEMP_C = 10 #This is the temperature the siRNA is held at. It is a compromise
 # User interface
 # This is the screen that comes up in the Opentron app when the user starts to 
 # run the code. It lets them choose the parameters they want: number of siRNAs,
-# number of replicates for each siRNA condition, 
+# number of replicates for each siRNA condition, lipid standing duration, complex
+# incubation, and whether they want to do a medium change. The parameters have
+# minimum and maximum values.
 
 def add_parameters(parameters):
     parameters.add_int(variable_name="n_sirna", display_name="Number of siRNAs",
@@ -162,12 +158,6 @@ def run(protocol: protocol_api.ProtocolContext):
     reps = p.replicates
     say = protocol.comment
 
-    # ---- PART 3: deck ------------------------------------------------
-    #  10 -          11 -            12 trash
-    #   7 siRNA      8 tubes RT       9 P20 tips 2
-    #   4 waste      5 reservoir      6 P300 tips
-    #   1 cells      2 prep           3 P20 tips
-    # Waste sits directly above the cells: spent medium travels one slot.
     cells = protocol.load_labware(CELL_PLATE, 1)
     prep = protocol.load_labware(PREP_PLATE, 2)
     rack20 = protocol.load_labware(TIPS_20, 3)
