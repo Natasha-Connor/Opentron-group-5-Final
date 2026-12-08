@@ -21,9 +21,9 @@ When adapting Dr Maria Weinert’s protocol from 12 wells to 96 wells, we needed
 We tested if a hanging drop could merge with the receiving liquid while the tip stayed above the surface. Reusing a tip across wells receiving the same mixture would save time on tip changes and reduce plastic waste. Keeping the tip above the liquid would also reduce the risk of carrying medium back to the source through direct tip contact.
 
 All heights are measured from the well floor.
-- **5.0 mm ** - The 20 µL dispense formed approximately larger drops.
-- **6.0 mm ** - The first small drop detached before reaching the liquid. Later drops merged with the surface as the liquid level rose. Lowering the tip further risked submerging it.
-- **3.0 mm ** - The tip entered the receiving liquid while staying above the well floor to avoid touching cells attached to the bottom of the well.
+- **5.0 mm** - The 20 µL dispense formed approximately larger drops.
+- **6.0 mm** - The first small drop detached before reaching the liquid. Later drops merged with the surface as the liquid level rose. Lowering the tip further risked submerging it.
+- **3.0 mm** - The tip entered the receiving liquid while staying above the well floor to avoid touching cells attached to the bottom of the well.
 
 At each dispense height, the OT‑2 transferred 20 µL of fluorescein into 4  wells containing buffer, using a fresh tip per well or one tip for all transfers. We used fluorescence to compare dye delivery and calculated the coefficient of variation (CV) across the receiving wells in each run to compare dispensing consistency across heights and between fresh and reused tips. 
 
