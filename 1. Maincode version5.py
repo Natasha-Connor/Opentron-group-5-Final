@@ -211,9 +211,13 @@ def run(protocol: protocol_api.ProtocolContext):
     # of the maximum capacities of the two types of tubes used
 
     # CONDITIONS
-    # We create a dictionary of siRNA conditions. 
-    
-    
+    # Conditions contains dictionaries of siRNA conditions. The number is the number of siRNAs the user chose. 
+    # The names are made by combining siRNA with a two-digit placeholder for (i+1) with i being every the n_sirna
+    # values. It connects each siRNA to its position in the list of tubes from A1 to D2. Next, we add
+    # the optional experimental controls to the list of conditions if the user chose to include them.
+    # These are scrambled siRNA, which is kept on the chilled aluminium block with the other siRNAs, 
+    # reagent-only, which is the lipofectamine and optiMEM mix formed in the un-chilled tube rack,
+    # and untreated cells.
     
     conditions = [{"name": "siRNA-%02d" % (i + 1), "kind": "sirna",
                    "source": SIRNA_POSITIONS[i], "cold": True}
@@ -226,6 +230,7 @@ def run(protocol: protocol_api.ProtocolContext):
             conditions.append({"name": name, "kind": kind, "source": src,
                                "cold": cold})
 
+    # Here we create variables defining the wells that w
     n_cond = len(conditions)
     dosed = [c for c in conditions if c["kind"] != "untreated"]
     sourced = [c for c in conditions if c["source"] is not None]
