@@ -62,7 +62,15 @@ TUBE_FLOOR_Z = 1.0
 MIN_Z = 2.0
 SUBMERGE = 2.0
 DISPENSE_FROM_TOP = -2.0
+# The dose is delivered with the tip IN the medium, on purpose: the complex
+# transfers by contact instead of falling, which is more reliable than letting
+# a 20 uL drop leave the tip in air. So the limits here are the cell monolayer
+# below and the rim above - NOT the liquid surface. A fresh tip every well
+# means touching the medium carries nothing between wells.
 DELIVER_Z = 3.0
+DELIVER_MIN_CLEARANCE = 1.0   # mm above the cell-well floor. The tip may enter
+                              # the medium but never gets closer to the cells
+                              # than the medium change already goes.
 RESERVOIR_MIN_DEPTH = 3.0
 
 # Measured from the deck, not a well. The OT-2 does not check what is
@@ -412,10 +420,12 @@ def run(protocol: protocol_api.ProtocolContext):
          % (EXCHANGE_UL, ARRIVAL_UL - EXCHANGE_UL, REMOVE_Z, residual_ul,
             EXCHANGE_UL, (ARRIVAL_UL - EXCHANGE_UL) / cells_area,
             ARRIVAL_UL - residual_ul)),
-        (DELIVER_Z > final_well_ul / cells_area,
-         "The dose is released at %.1f mm but a dosed well stands %.2f mm deep, "
-         "so the tip would sit in the liquid. Raise DELIVER_Z above %.2f mm."
-         % (DELIVER_Z, final_well_ul / cells_area, final_well_ul / cells_area)),
+        # The dose deliberately touches the medium, so the surface is not a
+        # limit here. The monolayer is.
+        (DELIVER_Z >= DELIVER_MIN_CLEARANCE,
+         "DELIVER_Z is %.2f mm, closer to the cell monolayer than the %.2f mm "
+         "this run allows. The dose is meant to touch the medium, not the cells."
+         % (DELIVER_Z, DELIVER_MIN_CLEARANCE)),
         (DELIVER_Z < cells["A1"].depth,
          "DELIVER_Z of %.1f mm is above the %.2f mm rim of a cell well."
          % (DELIVER_Z, cells["A1"].depth)),
@@ -519,8 +529,11 @@ def run(protocol: protocol_api.ProtocolContext):
     say("TUBES: P20 works at %.2f mm off the floor (siRNA, Lipofectamine), "
         "P300 at %.2f mm (master mix)."
         % (TUBE_FLOOR_Z_P20, TUBE_FLOOR_Z))
-    say("siRNA draw %.2f uL per tube. Dose %.1f uL as ONE drop at rate %.2f."
-        % (sirna_draw, DOSE_UL, DISPENSE_RATE))
+    say("siRNA draw %.2f uL per tube. Dose %.1f uL at rate %.2f, tip at %.2f mm "
+        "- IN the medium (a dosed well stands %.2f mm), clearing the cells by "
+        "%.2f mm."
+        % (sirna_draw, DOSE_UL, DISPENSE_RATE, DELIVER_Z,
+           final_well_ul / cells_area, DELIVER_Z))
     say("Tips: %d P20, %d P300." % (n_tips20, n_tips300))
     say("=" * 70)
 
