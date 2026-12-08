@@ -16,16 +16,50 @@ The reference protocol is:
 
 The volumes are scaled down for a 96-well plate which gives dilution 0.2uL in 10uL. Therefore, the siRNA dilution is prepared in batches using 2 uL of 10 uM siRNA working solution per 100 uL of Opti-MEM. This preserves the dilution ratio and avoids pipetting 0.2 uL of siRNA for each well. The original protocol distributes the siRNA-lipofectamine dropwise across several positions in each 12-well. For the smaller wells of a 96-well plate, Dr Weinert advised delivering the full 20 µL in one dispense at one position per well.
 
+[NATASHA'S DIAGRAM FOR THE ORIGINAL PROTOCOL MIGHT BE USEFUL HERE!!!]
 
+## User interface
+After uploading the python protocol to the Opentrons App, users can adjust the experiment before each run. Depending on these settings the plate layout and reagent volumes change.
+This interface allows the users to change:
+- the number of siRNAs (1-4)
+- the number of replicates (1-4)
+- Any combination of 4 controls: Scrambled siRNA, Lipofectamine only, untransfected
+- Medium change or no change
+- Incubation time for Lipofectamine and Lipofectamine + siRNA
 
+[ picture of parameter]
+Figure 1. Parameter form for the siRNA transfection protocol in the Opentron
 
-# Introducing user-controlled variables
-Dr Weinert described the conditions that may vary between experiments and we adapted the protocol code to cover these possibilities. Through the Opentron user interface, the user can choose the number of siRNA conditions, types of controls, number of replicates, and whether or not to replace the cell growth medium. 
+Before pipetting, the script checks that the selected conditions and replicates fit on the destination plate, that the required transfers meet the pipette volumes, and that the prep wells, master-mix tube, waste reservoir and tip racks can accommodate the run.  The script prints the setup instructions as protocol comments. The `LOAD` entries show reagent positions and loading volumes. The `PLATE MAP` entry lists each condition, its prep well and its destination wells. The `Tips` entry gives the number of P20 and P300 tips required.
+
+## Workflow
+1. Exchange the culture medium. If switched on in the Opentrons App, the P300 removes 60 uL of medium from each well and replaces it with 60 uL of fresh medium. The robot completes one column before moving to the next.
+2. Prepare the siRNA dilutions in slot 2. The P300 adds 100 uL of Opti-MEM to each targeting or scrambled siRNA prep well. The P20 adds 2 uL of 10 uM siRNA below the liquid surface, aiming 2mm below the estimated liquid surface after dispensing  and the P300 mixes the dilution. Then the Lipofectamine-only control is added.
+3. Prepare the Lipofectamine master mix in slot 8. The robot dilutes Lipofectamine 2000 in Opti-MEM and mixes in tube rack because it's at room temperature. The dilution is same as siRNA. The script adds one or more tubes based on the number of siRNA. The diluted Lipofectamine incubates for 5 minutes by default.
+4. Combine and incubate the mixtures. The P300 adds 100 uL of diluted Lipofectamine to each prepared dilution in slot 2 and mixes. This incubates for 20 minutes by default. 
+5. Transfecting cells in slot 1. The P20 transfers 20 uL from each prep well to each assigned replicate well. It delivers the 2uL at one position, 3 mm above the well floor, using a fresh tip for every replicate. The untransfected control receives no transfection mixture.
+
+## Initial labware setup
+
+[picture]
+
+P300 Gen2 on the left and the P20 Gen2 on the right. 
+1. Destination plate - Costar 3370 96-well plate with cells with 100 uL of culture medium
+2. Prep plate - empty Costar 3370 96-well plate for preparing the transfection siRNA-Lipofectamine
+3. First 20 uL tip rack
+4. Waste reservoir - leave empty. The robot uses channels A1–A6
+5. Reagent reservoir - media in A1/A2 and Opti-MEM in A12/A11
+6. 300 uL tip rack.
+7. Temperature Module at 10C with the siRNA tube block - siRNAs from A1-D2 and scrambled siRNA in D6 
+8. Tube rack at room temperature - Lipofectamine 2000 in A1 and empty master mix tubes in A2, A4, A5 and A6 as required
+9. Second 20 uL tip rack
+10. Empty
+11. Empty
 
 # Optimisation Workflow
 ### 1. Dispense Height and Tip Reuse (Code B)
 
-When adapting Dr Maria Weinert’s protocol from 12 wells to 96 wells, we needed the OT-2 to deliver a consistent 20 µL to each well. Dr Weinert wanted to dispense the same source into up to 4 replicate wells. She observed that by the 3rd or 4th dispense with a reused tip, the siRNA-Lipofectamine mixture could coat the outside of the tip and make the drop harder to release. During manual pipetting, she could release a hanging drop by touching the tip to the culture medium before discarding the tip.
+When adapting the client’s protocol from 12 wells to 96 wells, we needed the OT-2 to deliver a consistent 20 µL to each well. Dr Weinert wanted to dispense the same source into up to 4 replicate wells. She observed that by the 3rd or 4th dispense with a reused tip, the siRNA-Lipofectamine mixture could coat the outside of the tip and make the drop harder to release. During manual pipetting, she could release a hanging drop by touching the tip to the culture medium before discarding the tip.
 
 We tested if a hanging drop could merge with the receiving liquid while the tip stayed above the surface. Reusing a tip across wells receiving the same mixture would save time on tip changes and reduce plastic waste. Keeping the tip above the liquid would also reduce the risk of carrying medium back to the source through direct tip contact.
 
