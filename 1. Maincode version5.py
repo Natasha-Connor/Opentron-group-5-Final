@@ -1,7 +1,7 @@
-# siRNA transfection, 96-well. The client's 12-well protocol scaled down by
-# ten. Each prep well is made BATCH_WELLS wells' worth at a time, because a
-# single well's siRNA would be 0.2 uL and no pipette can meter that.
-# Heights are mm; 'bottom' is up from a well's floor, 'top' is from its rim.
+# siRNA transfection in a 96-well plate. Our client Maria Weinert's 12-well protocol 
+# was scaled down by ten. As this involves 0.2uL of siRNA per well, this automated protocol
+# involves a siRNA working stock diluted by a factor of 10.
+
 import math
 from opentrons import protocol_api
 
@@ -10,33 +10,37 @@ metadata = {
     "protocolName": "siRNA transfection, 96-well high throughput",
     "author": "Team 5, MRes SSB 2026",
 }
+###################################################################
+# Defining the labware. Our code is conducted using a single P20 and 
+# P300 pipette. We include two P20 tip racks to accomodate 20 siRNA
+# conditions with 4 replicates, which would use 110 P20 tips.
+# We use a temperature module to hold the siRNA conditions and scrambled siRNA control.
+# The Lipofectamine and the Lipofectamine-Opti-MEM mix are kept on a separate
+# tiprack because they must be at room temperature.
 
-# ---- Labware and pipettes --------------------------------------------
 CELL_PLATE = "costar3370flatbottomtransparent_96_wellplate_200ul"
 PREP_PLATE = "costar3370flatbottomtransparent_96_wellplate_200ul"
 RESERVOIR = "4ti0131_12_reservoir_21000ul"
 TIPS_20, TIPS_300 = "opentrons_96_tiprack_20ul", "opentrons_96_tiprack_300ul"
-# 20 siRNAs x 4 replicates is 110 P20 tips, so a second rack is needed.
 TIPS_20_SLOT_2 = 9
-
 TEMP_MODULE = "temperature module gen2"
 TUBE_RACK = "opentrons_24_aluminumblock_nest_1.5ml_screwcap"
 TUBE_SLOT = 7
 RT_RACK = "e14151500starlab_24_tuberack_1500ul"
 RT_SLOT = 8
-
 P300, P300_MOUNT = "p300_single_gen2", "left"
 P20, P20_MOUNT = "p20_single_gen2", "right"
 
-# ---- Where each liquid sits (slot 7 chilled, slot 8 ambient) ---------
+###################################################################
+# Location of each starting liquid. Extra positions (TUBE_MIX_POSITIONS) 
+# are reserved for the lipid master mix, depending on how many siRNA 
+# conditions / replicates the user chooses.
 SIRNA_POSITIONS = ["A1", "A2", "A3", "A4", "A5", "A6",
                    "B1", "B2", "B3", "B4", "B5", "B6",
                    "C1", "C2", "C3", "C4", "C5", "C6",
                    "D1", "D2"]
 TUBE_SCRAMBLED = "D6"
-
 TUBE_LIPO = "A1"
-# Lipid master mix: positions reserved, the run fills only what it needs.
 TUBE_MIX_POSITIONS = ["A2", "A4", "A5", "A6"]
 
 GROWTH_CHANNELS, OPTIMEM_CHANNELS = ["A1", "A2"], ["A12", "A11"]
