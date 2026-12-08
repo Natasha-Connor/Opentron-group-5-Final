@@ -45,8 +45,7 @@ TUBE_SCRAMBLED = "D6"
 TUBE_LIPO = "A1"
 TUBE_MIX_POSITIONS = ["A2", "A4", "A5", "A6"]
 GROWTH_CHANNELS, OPTIMEM_CHANNELS = ["A1", "A2"], ["A12", "A11"]
-WASTE_CHANNELS = ["A%d" % i for i in range(1, 7)]
-
+WASTE_CHANNELS = ["A%d" % i for i in range(1, 7)] # This creates a list of A1 to A6
 FIRST_COLUMN, PREP_FIRST_COLUMN, ROWS_PER_BLOCK = 1, 1, 8
 
 # Heights(mm)
@@ -177,8 +176,8 @@ def run(protocol: protocol_api.ProtocolContext):
     p20 = protocol.load_instrument(P20, P20_MOUNT,
                                    tip_racks=[rack20, rack20b])
    
-    # Here, we are setting the connecting the speed ratios we use to the pipette
-    # standard speeds for both the P20 and P300.
+    # Here, we are setting the connecting the speed ratios we use for different
+    # experimental steps to the standard speeds of both the P20 and P300.
     
     default_uls = {p20.mount: p20.flow_rate.aspirate,
                    p300.mount: p300.flow_rate.aspirate}
@@ -186,7 +185,15 @@ def run(protocol: protocol_api.ProtocolContext):
     def rate_for(pip, uL_per_s):
         return uL_per_s / default_uls[pip.mount]
 
+#### Waste
+    # WASTE_CHANNELS has been defined as A1 to A6, and waste as reservoir 4. 
+    # The next line connects them to make the waste reservoir wells a callable list.
+
     waste_wells = [waste[ch] for ch in WASTE_CHANNELS]
+    
+    # Below, we are defining the disposal location and relying on the opentron's automatic
+    # disposal location if it cannot identify the defined location.
+
     try:
         trash_well = protocol.fixed_trash.wells()[0]
     except (AttributeError, IndexError):
