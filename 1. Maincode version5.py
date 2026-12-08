@@ -267,8 +267,9 @@ def run(protocol: protocol_api.ProtocolContext):
     mix_tubes = [rt[n] for n in
                  TUBE_MIX_POSITIONS[:max(1, min(n_mix_tubes,
                                                 len(TUBE_MIX_POSITIONS)))]]
+    per_tube_even = int(math.ceil(len(dosed) / float(len(mix_tubes))))
     for i, c in enumerate(dosed):
-        c["mix"] = mix_tubes[min(i // per_mix_tube, len(mix_tubes) - 1)]
+        c["mix"] = mix_tubes[min(i // per_tube_even, len(mix_tubes) - 1)]
     mix_served = [sum(1 for c in dosed if c["mix"] is t) for t in mix_tubes]
     mix_fill = [round(arm_ul * k * EXCESS + TUBE_DEAD, 1) for k in mix_served]
     mix_reagent = [round(v * (reagent_arm / arm_ul), 2) for v in mix_fill]
