@@ -293,28 +293,42 @@ def run(protocol: protocol_api.ProtocolContext):
             c["prep"] = (None if c["kind"] == "untreated"
                          else prep.rows()[row][PREP_FIRST_COLUMN - 1 + block])
 
+    # The following lines create a dictionary of the wells of each in-use cell-plate column.
     cols_in_use = {}
     for c in conditions:
         for w in c["dests"]:
             cols_in_use.setdefault(int(w.well_name[1:]) - 1, []).append(w)
 
-    # ---- PART 4: plan. Nothing moves yet. ----------------------------
-    arm_per_well = SIRNA_PER_WELL + OPTIMEM_PER_WELL
+    # ---- PART 4: plan. ----------------------------
+    
+    # Assigning variables to the volumes we will use.
+    
+    # arm_per_well is 0.2 siRNA ul + 10 Opti-MEM ul – the original transfection
+    # protocol scaled by ten. As we cannot pipette 0.2ul, we multiply it by ten in arm_ul 
+    # to create the volume of siRNA-Opti-MEM mix we create per condition. complex_ul doubles
+    # this to create the volume of siRNA-Lipofectamine complex.
+    arm_per_well = SIRNA_PER_WELL + OPTIMEM_PER_WELL 
     arm_ul = round(arm_per_well * BATCH_WELLS, 1)
-    complex_ul = round(arm_ul * 2.0, 1)
+    complex_ul = round(arm_ul * 2.0, 1) 
 
-    sirna_draw = round(SIRNA_PER_WELL * BATCH_WELLS, 2)
-    optimem_in_arm = round(arm_ul - sirna_draw, 2)
-    reagent_arm = round(REAGENT_PER_WELL * BATCH_WELLS, 2)
-
+    sirna_draw = round(SIRNA_PER_WELL * BATCH_WELLS, 2) #Volume of siRNA aspirated
+    optimem_in_arm = round(arm_ul - sirna_draw, 2) #Volume of Opti-MEM aspirated
+    reagent_arm = round(REAGENT_PER_WELL * BATCH_WELLS, 2) #Volume of Lipofectamine aspirated
+    
+    # Volume aspirated during the preparation mixing step. The smallest value of either the 
+    # P300 maximum or the accessible liquid.  
     mix_stroke = round(min(P300_CAP,
                            max(0.0, arm_ul - MIX_PREP_Z * prep_area) * 0.8), 1)
 
+    # Here the code determines a minimum liquid depth to prevent it falling below the pipette
+    # tip. It also calculates the liquid that remains once the doses have been taken.
     min_prep_depth = PREP_FLOOR_Z + 0.5
     final_prep_ul = round(complex_ul - DOSE_UL * reps, 1)
 
+    # Maximum volume of preparation plate wells
     prep_max = round(prep_area * prep["A1"].depth * PREP_FILL_FRACTION, 1)
 
+    # Maximum number of conditions that can be contained within a mixing tube
     per_mix_tube = max(1, int((tube_max - TUBE_DEAD) // (arm_ul * EXCESS)))
     n_mix_tubes = int(math.ceil(len(dosed) / float(per_mix_tube)))
     mix_tubes = [rt[n] for n in
