@@ -113,7 +113,7 @@ P300_MIN, P300_CAP = 20.0, 299.5
 ASPIRATE_RATE = 0.4
 BULK_RATE = 1.0
 DISPENSE_RATE = 0.5
-PREP_RATE = 0.8          # the 2 uL of siRNA, laid under the Opti-MEM
+PREP_RATE = 0.4          # the 2 uL of siRNA, laid under the Opti-MEM
 TOUCH_SPEED = 20
 
 
