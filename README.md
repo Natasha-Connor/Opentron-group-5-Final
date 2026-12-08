@@ -55,6 +55,11 @@ P300 Gen2 on the left and the P20 Gen2 on the right.
 
 [picture]
 
+### Prep plate and destination plate layout
+
+- Prep plate (slot 2) - Each condition that receives transfection Lipofectamine-siRNA is assigned one prep well. For up to 12 conditions, the script fills wells across row A (A1-A12). For more than 12 conditions, it fills wells down each column (A1–H1, then A2–H2).
+- Destination plate (slot 1) - Each condition is assigned the number of replicate wells selected in the Opentrons App. For up to 12 conditions, each condition gets its own column, with replicates down the rows. For more than 12 conditions, conditions are grouped into eight rows.
+
 ## Problems and solving them
 - Small-volume pipetting: Reducing the 12 well protocol down tenfold gave 0.2 uL of 100 uM siRNA per well. To avoid pipetting 0.2 uL directly, the robot prepares a batch using 2 uL of 10 µM siRNA in 100 uL of Opti-MEM, preserving the original dilution ratio.
 - Tip clearance in the reagent tubes: The tubes limited how far the tips could reach. The script sets aspiration at 1 mm above the tube floor for the P20 and 2 mm for the wider P300 tip.
