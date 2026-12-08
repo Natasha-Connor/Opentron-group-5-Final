@@ -563,6 +563,7 @@ def run(protocol: protocol_api.ProtocolContext):
     # When moving and changing tips the robot cannot see obstacles
     # so whenever a pipette moves to a different labware it goes to SAFE_Z first 
     # it doesn't hit the tall temperature module on the way
+    at = {}
     
     def hop(pip, w):
         if at.get(pip.mount) is not w.parent:
@@ -619,7 +620,10 @@ def run(protocol: protocol_api.ProtocolContext):
         """Complexes: always drawn from the floor of the prep well."""
         return PREP_FLOOR_Z
 
-
+# When aspirating and dispensing the robot cannot see so the code keeps count of the volume in each well and tube 
+# It uses this to set the tip depth.
+# The liquid is dispensed under the surface.
+# Tips are not pre wetted but new tip is used for each transfer, so any error is the same for every condition
     def take(pip, w, volume, z, rate=ASPIRATE_RATE, touch=True):
         """Aspirate, then touch off the wall to shed the outside drop."""
         after = level[w] - volume
@@ -642,9 +646,6 @@ def run(protocol: protocol_api.ProtocolContext):
         pip.dispense(volume, w.bottom(z(after)), rate=rate, push_out=push_out)
         level[w] = after
 
-    # No pre-wetting anywhere. A dry tip runs its first dispense slightly
-    # short, but every tip here does one draw and one dispense, so the
-    # shortfall is an offset shared by every condition, not a spread.
     def first_with(pool, volume):
         """The first reservoir channel that still has `volume` above its dead volume."""
         return next((w for w in pool if level[w] - res_dead >= volume - 0.05), None)
@@ -686,6 +687,7 @@ def run(protocol: protocol_api.ProtocolContext):
         """Half the vessel, or as much as the pipette can take."""
         return min(level[w] * 0.5, (pip.max_volume - 0.5) * 0.8)
 
+    # When mixing: 2 fast -> slow in final
     def mix_prep(pip, w):
         """Step 1c: distribute the siRNA through its Opti-MEM. Draws low and
         returns just under the surface, so each stroke turns the whole well
@@ -706,7 +708,9 @@ def run(protocol: protocol_api.ProtocolContext):
         pipette's default instead of above it."""
         mix_strokes(pip, w, half_stroke(pip, w), prep_z(0), prep_z(level[w]),
                     MIX_COMPLEX_FAST_ULS)
-
+        
+    # Medium is changed one column at a time so the cells do not dry out. 
+    # Each column uses one tip to remove old medium and a new tip to add fresh medium.
     def change_medium():
         """Column by column: drain to waste, refill, move on. Draining the whole
         plate first would leave the first wells near dry for ~14 min. Two tips
