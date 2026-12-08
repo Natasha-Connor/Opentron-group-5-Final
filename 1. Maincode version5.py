@@ -153,6 +153,10 @@ def add_parameters(parameters):
         parameters.add_bool(variable_name=var, display_name=name,
                             description=desc, default=True)
 
+##################
+# Setting up the protocol by defining variables. First we load labware into the protocol by
+# connecting labware and opentron locations.
+
 def run(protocol: protocol_api.ProtocolContext):
     p = protocol.params
     reps = p.replicates
@@ -172,12 +176,14 @@ def run(protocol: protocol_api.ProtocolContext):
     p300 = protocol.load_instrument(P300, P300_MOUNT, tip_racks=[rack300])
     p20 = protocol.load_instrument(P20, P20_MOUNT,
                                    tip_racks=[rack20, rack20b])
-
+   
+    # Here, we are setting the connecting the speed ratios we use to the pipette
+    # standard speeds for both the P20 and P300.
+    
     default_uls = {p20.mount: p20.flow_rate.aspirate,
                    p300.mount: p300.flow_rate.aspirate}
 
     def rate_for(pip, uL_per_s):
-        """The `rate` multiplier that makes `pip` move at uL_per_s."""
         return uL_per_s / default_uls[pip.mount]
 
     waste_wells = [waste[ch] for ch in WASTE_CHANNELS]
