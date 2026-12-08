@@ -248,18 +248,18 @@ def run(protocol: protocol_api.ProtocolContext):
     n_wells, n_dosed_wells = n_cond * reps, len(dosed) * reps
     n_cols, n_rows = len(cells.columns()), len(cells.rows())
 
-    #Here we determine the layout of siRNA dispensing based on how many conditions
-    # and replicates the user chose. Below 12 (or the number of rows, if a different plate 
-    # is used), each condition has its own row and replicates go down the columns. 
-    # Above 12 (or no. of rows) conditions, the replicates are created along the columns instead
-    # of down the rows. Number of blocks of replicates is calculated from the number of 
+    # Here we determine the layout of siRNA dispensing based on how many conditions
+    # and replicates the user chose. At or below 12, each condition has its own column
+    # and replicates go down the rows. Number of blocks of replicates is calculated from the number of 
     # conditions and rows, and if the user-determined calues exceeds plate capacity the code
     # raises an error. It also accounts for the possibility that the prep plate does not have
     # enough columns for all the conditions and raises a different error if the values exceed 
     # that.
 
-    # The code sets block to be the number of conditions and row as the remainder of 
-    # no. conditions divided by row length.
+    # Above 12 conditions, the replicates are created along the rows instead of down the columns. 
+    # The plates are divided into blocks. On the cell plate, block width is number of replicates 
+    # and length is 8.
+    
 
     one_per_column = n_cond <= n_cols and reps <= n_rows
     if one_per_column:
