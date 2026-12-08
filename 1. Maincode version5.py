@@ -511,7 +511,7 @@ def run(protocol: protocol_api.ProtocolContext):
         raise RuntimeError("Configuration problems:\n  - " + "\n  - ".join(problems))
 
 ###################################################################
-    PART 6: bench sheet
+    #PART 6: bench sheet
     
     ### Shows what to load
     # This prints instructions in the Opentron before the run starts,
