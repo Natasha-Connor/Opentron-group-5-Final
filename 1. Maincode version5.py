@@ -33,7 +33,6 @@ RT_SLOT = 8
 P300, P300_MOUNT = "p300_single_gen2", "left"
 P20, P20_MOUNT = "p20_single_gen2", "right"
 
-###################################################################
 # Location of each starting liquid. 
 # Extra positions (TUBE_MIX_POSITIONS) are reserved for the lipid master mix,
 # depending on how many siRNA conditions / replicates the user chooses.
@@ -161,6 +160,9 @@ def add_parameters(parameters):
                             description=desc, default=True)
 
 ##################
+# PART 3: DECK
+##################
+
 # Setting up the protocol by defining variables. First we load labware into the protocol by
 # connecting labware and opentron locations.
 
@@ -217,7 +219,11 @@ def run(protocol: protocol_api.ProtocolContext):
     res_area = area(reservoir[GROWTH_CHANNELS[0]]) # Area of individual reservoir wells
     tube_max = min(chilled["A1"].max_volume, rt["A1"].max_volume) # Finding the smaller value
     # of the maximum capacities of the two types of tubes used
-
+    
+    
+    ##################
+    # ---- PART 4: plan.
+    
     # CONDITIONS
     # Conditions contains dictionaries of siRNA conditions. The number is the number of siRNAs the user chose. 
     # The names are made by combining siRNA with a two-digit placeholder for (i+1) with i being every the n_sirna
@@ -491,6 +497,8 @@ def run(protocol: protocol_api.ProtocolContext):
         raise RuntimeError("Configuration problems:\n  - " + "\n  - ".join(problems))
 
 ###################################################################
+    PART 6: bench sheet
+    
     ### Shows what to load
     # This prints instructions in the Opentron before the run starts,
     # so the user knows what to load in each slot and how much. The volumes
@@ -584,7 +592,8 @@ def run(protocol: protocol_api.ProtocolContext):
     say("=" * 70)
     
   ###################################################################
-    ### helpers
+    # PART 7: helpers
+
     # When moving and changing tips the robot cannot see obstacles
     # so whenever a pipette moves to a different labware it goes to SAFE_Z first 
     # it doesn't hit the tall temperature module on the way
@@ -736,6 +745,11 @@ def run(protocol: protocol_api.ProtocolContext):
             for w in col_wells:
                 bulk(p300, w, topup_ul, growth_wells)
             done(p300)
+
+
+###################################################################
+ # ---- PART 8:
+###################################################################
 
     if p.do_medium_change:
     # ---- PART 8: the only part that moves the robot -------------------
