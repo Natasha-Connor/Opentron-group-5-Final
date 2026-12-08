@@ -27,6 +27,8 @@ All heights are measured from the well floor.
 
 At each dispense height, the OT‑2 transferred 20 µL of fluorescein into 4  wells containing buffer, using a fresh tip per well or one tip for all transfers. We used fluorescence to compare dye delivery and calculated the coefficient of variation (CV) across the receiving wells in each run to compare dispensing consistency across heights and between fresh and reused tips. 
 
+![Receiving plate layout for Code B](./CodeB_plate%20design.JPG)
+Figure 1. Receiving plate layout for the fluorescein delivery assay. Each group of 4 wells represents 4 dispenses at the indicated height, using either a fresh tip per well (f) or one tip across all four wells (r). B indicates buffer-only blanks.
 
 ### 2. Dispensing at 5mm after pre-wetting 20ul (Code C)
 This tested if liquid from the receiving wells was carried back into the source well when the same tip was reused to dispense the same siRNA–Lipofectamine mixture into multiple wells. At 4.5 and 5.5 mm, the hanging drop could merge with the receiving liquid while the tip stayed above the surface. This allowed us to test if contact between the drop and the liquid could lead to carryback to the source wells. The 3.0 mm positive control modelled direct contact between the tip and the culture medium before the tip returned to aspirate more siRNA-Lipofectamine mixture. Even small volumes of culture medium carried back over repeated transfers could accumulate in the source well, potentially diluting the siRNA-Lipofectamine mixture and reducing the amount of siRNA delivered to later wells.
