@@ -113,22 +113,22 @@ DISPENSE_RATE = 0.5
 PREP_RATE = 0.4          # the 2 uL of siRNA, laid under the Opti-MEM
 TOUCH_SPEED = 20
 
-
-# The three-stroke mix, for both the step-1 arms and the step-3 master
-# mix, set either side of the P300's 92.86 default. Nothing is shear-
-# sensitive until lipid meets siRNA, so the ceiling is the vessel: too
-# fast throws liquid up the wall and foams it. The API does NOT clamp -
-# it accepts 600 uL/s - so 120 is the top of the sensible range, not a
-# limit. Watch the master-mix tube, which fills to ~95% of 1.5 mL.
+# Mixing speeds were chosen based on delicacy of chemicals. The shear-sensitive 
+# siRNA and lipid-siRNA complexes are mixed at slower speeds. 
 MIX_FAST_N, MIX_FAST_ULS = 2, 120.0
 MIX_SLOW_N, MIX_SLOW_ULS = 1, 60.0
-# Step 4 is the one mix where siRNA and lipid have already met, so its fast
-# strokes are held at about the P300's own default rather than above it.
 MIX_COMPLEX_FAST_ULS = 90.0
 
-TEMP_C = 10
+TEMP_C = 10 #This is the temperature the siRNA is held at. It is a compromise 
+# between the siRNA's ideal temperature of approximately 4C and the time 
+# required for the temperature module to bring it to this temperature.
 
-# ---- PART 2: the form shown in the Opentrons App before each run -----
+######################################################
+# User interface
+# This is the screen that comes up in the Opentron app when the user starts to 
+# run the code. It lets them choose the parameters they want: number of siRNAs,
+# number of replicates for each siRNA condition, 
+
 def add_parameters(parameters):
     parameters.add_int(variable_name="n_sirna", display_name="Number of siRNAs",
                        description="Targeting siRNAs, loaded A1 onward",
