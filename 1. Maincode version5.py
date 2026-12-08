@@ -58,7 +58,7 @@ MIX_PREP_Z = 1.0
 # so bottom(1) is 1 mm above the cone's APEX, where the bore is narrower
 # than a P300 tip - which is how tips got bent. Hence two floors.
 TUBE_FLOOR_Z_P20 = 1.0
-TUBE_FLOOR_Z = 1.0
+TUBE_FLOOR_Z = 2.0
 MIN_Z = 2.0
 SUBMERGE = 2.0
 DISPENSE_FROM_TOP = -2.0
