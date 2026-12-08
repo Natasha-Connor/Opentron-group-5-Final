@@ -6,7 +6,7 @@ Introduction of genetic material by transfection for in-vitro cell manipulation
 - **Natasha Connor**
 # Table of contents
 # Overview
-This project adapts a siRNA transfection workflow for automated use in a 96-well plate on the Opentrons OT-2. The volumes are scaled down tenfold while keeping the concentration. Each well contains 100 µL of culture medium and receives 20 µL of siRNA-Lipofectamine complex mixture.
+This project adapts a siRNA transfection workflow for 12 wells for automated use in a 96-well plate on the Opentrons OT-2. The volumes are scaled down tenfold while keeping the concentration. Each well contains 100 µL of culture medium and receives 20 µL of siRNA-Lipofectamine complex mixture.
 
 The 10 µM siRNA solution and Lipofectamine were diluted separately in Opti-MEM at a volume ratio of 1:50. The two solutions were combined in equal volumes and incubated for 20 min at room temperature. 20 µL of the siRNA-Lipofectamine solution was added to each well containing 100 µL of culture medium for transfection.
 
@@ -16,16 +16,16 @@ Dr Weinert described the conditions that may vary between experiments and we ada
 # Optimisation Workflow
 ### 1. Dispense Height and Tip Reuse (Code B)
 
-Dr Maria Weinert observed that when the same tip is used to dispense repeatedly from a shared source, the siRNA-Lipofectamine mixture can coat the outside of the tip. By around the 4th dispense, liquid can spread up the tip and change how the drop forms, making delivery inconsistent. During manual pipetting, she can see when a drop does not release cleanly, so she touches the tip to the culture medium and then discards it. 
+When adapting Dr Maria Weinert’s protocol from 12 wells to 96 wells, we needed the OT-2 to deliver a consistent 20 µL to each well. Dr Weinert wanted to dispense the same source into up to 4 replicate wells. She observed that by the 3rd or 4th dispense with a reused tip, the siRNA-Lipofectamine mixture could coat the outside of the tip and make the drop harder to release. During manual pipetting, she could release a hanging drop by touching the tip to the culture medium before discarding the tip.
 
-We compared 2 dispense heights, 4.5 mm and 5.5 mm. Dispensing from above the medium can lead to inconsistent delivery, especially when the same tip is reused. At both selected heights, the hanging drop could merge directly with the receiving liquid before detaching, while the pipette tip stayed above the surface. This also reduced the risk of medium carryback. This tested if delivery remained consistent across 4 consecutive dispenses at each height with fresh and reused tips.
+We tested if a hanging drop could merge with the receiving liquid while the tip stayed above the surface. Reusing a tip across wells receiving the same mixture would save time on tip changes and reduce plastic waste. Keeping the tip above the liquid would also reduce the risk of carrying medium back to the source through direct tip contact.
 
 All heights are measured from the well floor.
-- **5.5 mm** - The 20 µL dispense formed approximately two larger drops.
-- **4.5 mm** - The first small drop detached before reaching the liquid. Later drops merged with the surface as the liquid level rose. Lowering the tip further risked submerging it.
-- **3.0 mm (tip-contact control)** - The tip contacted the receiving liquid.
+- **5.0 mm ** - The 20 µL dispense formed approximately larger drops.
+- **6.0 mm ** - The first small drop detached before reaching the liquid. Later drops merged with the surface as the liquid level rose. Lowering the tip further risked submerging it.
+- **3.0 mm ** - The tip entered the receiving liquid while staying above the well floor to avoid touching cells attached to the bottom of the well.
 
-At each height, the OT-2 dispensed fluorescein into 4 consecutive wells containing buffer to model transfection into wells containing cell culture medium. A fresh tip for each dispense was compared with one tip reused across all 4 wells. Fluorescence was measured in each receiving well to determine if the 4th dispense delivered less dye or was more variable when the tip was reused, and which height gave more consistent delivery. The aim was to identify when tip reuse gave consistent delivery or if fresh tips were better.
+At each dispense height, the OT‑2 transferred 20 µL of fluorescein into 4  wells containing buffer, using a fresh tip per well or one tip for all transfers. We used fluorescence to compare dye delivery and calculated the coefficient of variation (CV) across the receiving wells in each run to compare dispensing consistency across heights and between fresh and reused tips. 
 
 ### 2. Dispensing at 5mm after pre-wetting 20ul (Code C)
 This tested if liquid from the receiving wells was carried back into the source well when the same tip was reused to dispense the same siRNA–Lipofectamine mixture into multiple wells. At 4.5 and 5.5 mm, the hanging drop could merge with the receiving liquid while the tip stayed above the surface. This allowed us to test if contact between the drop and the liquid could lead to carryback to the source wells. The 3.0 mm positive control modelled direct contact between the tip and the culture medium before the tip returned to aspirate more siRNA-Lipofectamine mixture. Even small volumes of culture medium carried back over repeated transfers could accumulate in the source well, potentially diluting the siRNA-Lipofectamine mixture and reducing the amount of siRNA delivered to later wells.
