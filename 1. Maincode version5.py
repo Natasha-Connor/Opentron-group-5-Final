@@ -199,16 +199,16 @@ def run(protocol: protocol_api.ProtocolContext):
     except (AttributeError, IndexError):
         trash_well = None
 
-    def area(w):
-        """Floor area of a well, read from the labware definition."""
+    def area(w): # Calculating well area from the labware definitions
         if getattr(w, "diameter", None):
             return math.pi * (w.diameter / 2.0) ** 2
         return w.length * w.width
 
     cells_area = area(cells["A1"])
-    prep_area = area(prep["A1"])
-    res_area = area(reservoir[GROWTH_CHANNELS[0]])
-    tube_max = min(chilled["A1"].max_volume, rt["A1"].max_volume)
+    prep_area = area(prep["A1"]) # Where the siRNA and Lipofectamine are mixed to form complexes
+    res_area = area(reservoir[GROWTH_CHANNELS[0]]) # Area of individual reservoir wells
+    tube_max = min(chilled["A1"].max_volume, rt["A1"].max_volume) # Finding the smaller value
+    # of the maximum capacities of the two types of tubes used
 
     conditions = [{"name": "siRNA-%02d" % (i + 1), "kind": "sirna",
                    "source": SIRNA_POSITIONS[i], "cold": True}
