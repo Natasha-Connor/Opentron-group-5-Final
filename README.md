@@ -54,8 +54,9 @@ P300 Gen2 on the left and the P20 Gen2 on the right.
 10. Empty
 11. Empty
 
-![Opentrons App run-parameter form](./parameters.png)
+![OT-2 labware setup](./labware.png)
 
+*Figure 2. OT-2 labware setup. The deck slot numbers correspond to the numbered list above.*
 Figure 2. Labware setup. The deck slot numbers correspond to the numbered list above.
 
 ### Prep plate and destination plate layout
