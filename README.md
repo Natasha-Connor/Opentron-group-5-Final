@@ -17,6 +17,7 @@ The reference protocol is:
 The volumes are scaled down for a 96-well plate which gives dilution 0.2uL in 10uL. Therefore, the siRNA dilution is prepared in batches using 2 uL of 10 uM siRNA working solution per 100 uL of Opti-MEM. This preserves the dilution ratio and avoids pipetting 0.2 uL of siRNA for each well. The original protocol distributes the siRNA-lipofectamine dropwise across several positions in each 12-well. For the smaller wells of a 96-well plate, Dr Weinert advised delivering the full 20 uL in one dispense at one position per well.
 
 <img width="923" height="420" alt="image" src="https://github.com/user-attachments/assets/517f5cff-84f1-4f0f-96d2-dba73f9159e2" />
+*Figure 1. Reference protocol of siRNA transfection into a 12-well plate.*
 
 
 ## User interface
@@ -30,7 +31,7 @@ This interface allows the users to change:
 
 ![Opentrons App run-parameter form](./parameters.png)
 
-*Figure 1. Parameter form for the siRNA transfection protocol in the Opentron.*
+*Figure 2. Parameter form for the siRNA transfection protocol in the Opentron.*
 
 Before pipetting, the code checks that the selected conditions and replicates fit on the destination plate, that the required transfers meet the pipette volumes, and that the prep wells, master-mix tube, waste reservoir and tip racks can accommodate the run.  The code prints the setup instructions as protocol comments. The `LOAD` entries show reagent positions and loading volumes. The `PLATE MAP` entry lists each condition, its prep well and its destination wells. The `Tips` entry gives the number of P20 and P300 tips required.
 
@@ -57,7 +58,7 @@ P300 Gen2 on the left and the P20 Gen2 on the right.
 
 ![OT-2 labware setup](./labware.png)
 
-*Figure 2. OT-2 labware setup. The deck slot numbers correspond to the numbered list above.*
+*Figure 3. OT-2 labware setup. The deck slot numbers correspond to the numbered list above.*
 
 ### Prep plate and destination plate layout
 
@@ -66,10 +67,10 @@ P300 Gen2 on the left and the P20 Gen2 on the right.
 
 ![Plate layout for nine siRNAs](9_siRNAs.JPG)
 
-*Figure 3. 96 well destination plate layout for 9 siRNAs and 3 controls in triplicate. Columns 1-9 contain siRNAs 1-9. Columns 10-12 contain the scrambled siRNA (SC), Lipofectamine only (RO) and untransfected (UT) controls, respectively. Rows A-C contain the three replicates*
+*Figure 4. 96 well destination plate layout for 9 siRNAs and 3 controls in triplicate. Columns 1-9 contain siRNAs 1-9. Columns 10-12 contain the scrambled siRNA (SC), Lipofectamine only (RO) and untransfected (UT) controls, respectively. Rows A-C contain the three replicates*
 
 ![Plate layout for 20 siRNAs](20_siRNAs.JPG)
-*Figure 4. 96 well destination plate layout for 20 siRNAs and 3 controls in triplicate. Replicates are arranged side by side in 3 columns (1-3, 4-6 and 7-9), taking 69 wells. Control abbreviations are defined in Figure 3.*
+*Figure 5. 96 well destination plate layout for 20 siRNAs and 3 controls in triplicate. Replicates are arranged side by side in 3 columns (1-3, 4-6 and 7-9), taking 69 wells. Control abbreviations are defined in Figure 3.*
 
 
 ## Problems encountered and solved
