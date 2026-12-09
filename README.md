@@ -8,7 +8,7 @@ Introduction of genetic material by transfection for in-vitro cell manipulation
 # Overview
 This project adapts a siRNA transfection workflow for 12 wells for automated use in a 96-well plate on the Opentrons OT-2. 
 
-The reference protocol is:
+The reference protocol shared by the client is:
 1) Use a 100 uM siRNA working solution. The siRNA is diluted at a ratio of 2  uLsiRNA to 100 uL Opti-MEM.
 2) Prepare the Lipofectamine 2000 dilution separately in Opti-MEM with the same siRNA ratio and incubate for 5min at room temperature.
 3) Combine equal volumes of the siRNA and Lipofectamine dilutions and incubate for 20min at room temperature.
