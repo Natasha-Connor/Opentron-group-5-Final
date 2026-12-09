@@ -105,10 +105,14 @@ Buffer and fluorescein were drawn from channels A7 and A1 respectively of the re
 
 The final protocol dispenses the 20 uL at 3.0 mm above the well floor using a fresh tip for each receiving well.
 
-### 2. Dispensing at 5mm after pre-wetting 20 uL (Code C)
-This tested if liquid from the receiving wells was carried back into the source well when the same tip was reused to dispense the same siRNA-Lipofectamine mixture into multiple wells. At 4.5 and 5.5 mm, the hanging drop could merge with the receiving liquid while the tip stayed above the surface. This allowed us to test if contact between the drop and the liquid could lead to carryback to the source wells. The 3.0 mm positive control modelled direct contact between the tip and the culture medium before the tip returned to aspirate more siRNA-Lipofectamine mixture. Even small volumes of culture medium carried back over repeated transfers could accumulate in the source well, potentially diluting the siRNA-Lipofectamine mixture and reducing the amount of siRNA delivered to later wells.
+### 2. Testing tip pre-wetting at 5 mm (Code: Experiment 2 - tip pre-wetting 20uL)
+In Experiment 1, at a dispense height of 5 mm with a reused tip, fluorescence was lower on the first dispense than on the next three, which became relatively consistent. The tip was dry at the start of the run, so we tested if pre-wetting it would improve delivery on the first dispense.
 
-The OT-2 dispensed 20 uL of clear buffer from one source well into 4 separate wells containing 100 uL of fluorescein each. Fluorescence was measured in the initially clear source wells after the 4 transfers. A4 and B4 had only buffers, which served as blanks.
+The OT-2 pre-wetted each tip by aspirating 20 uL of fluorescein and dispensing it to the same source well. During fresh tip, a new tip was pre-wetted before each transfer. In the reused tip condition, one tip was pre-wetted before the first of four transfers.
+
+The source wells (slot 2) each contained 204 uL of fluorescein. In each run, the OT-2 dispensed 20 uL of fluorescein into 4 receiving wells containing 100 uL of buffer. The dispense height was 5 mm above the well floor, with 3 runs per tip reuse/fresh condition. Wells E9–E12 served as blanks and each contained 120 uL of buffer.
+
+Pre-wetting did not improve first dispense fluorescence compared with the earlier 5 mm runs with a reused tip. The final protocol uses a fresh tip for each well and dispenses 20 uL dose at 3 mm above the well floor.
 
 ### 3. Improving small pipetting precision (Code: Experiment 3 - four factor pipette precision)
 This tested how four variables affected 1uL accuracy. The OT-2 pipetted 1uL fluorescein dye using 16 combinations of variables four times, over 64 wells in total. These wells were pre-filled with 49uL of PBS.
