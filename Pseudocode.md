@@ -3,6 +3,9 @@ Code -
 ## Code A - Maincode
 High-level summary
 
+This code carries out siRNA transfection of cells on a 96 well plate. The user interacts with the code through the Opentron app interface to control experimental parameters, such as the number of siRNA conditions they want to transfect cells with, the number of replicates, types of controls, and incubation time. The code adapts to the user's choices, such as the cell plate destination wells and the numbers of mixing tubes and waste reservoirs, enabling flexible, high-throughput transfection. The code can also be quickly adapted to match different types of labware. Liquid volumes are calculated throughout the run to determine pipetting location.
+
+
 The code follows the following protocol: 
 
 Set-up:
