@@ -20,7 +20,6 @@ The volumes are scaled down for a 96-well plate which gives dilution 0.2uL in 10
 
 *Figure 1. Reference protocol of siRNA transfection into a 12-well plate.*
 
-
 ## User interface
 After uploading the python protocol to the Opentrons App, users can adjust the experiment before each run. Depending on these settings the plate layout and reagent volumes change.
 This interface allows the users to change:
