@@ -34,13 +34,6 @@ _Figure 2. Parameter form for the siRNA transfection protocol in the Opentron. T
 
 Before pipetting, the code checks that the selected conditions and replicates fit on the destination plate, that the required transfers meet the pipette volumes, and that the prep wells, master-mix tube, waste reservoir and tip racks can accommodate the run.  The code prints the setup instructions as protocol comments. The `LOAD` entries show reagent positions and loading volumes. The `PLATE MAP` entry lists each condition, its prep well and its destination wells. The `Tips` entry gives the number of P20 and P300 tips required.
 
-## Workflow
-1. Exchange the culture medium. If switched on in the Opentrons App, the P300 removes 60 uL of medium from each well and replaces it with 60 uL of fresh medium. The robot completes one column before moving to the next.
-2. Prepare the siRNA dilutions in slot 2. The P300 adds 100 uL of Opti-MEM to each targeting or scrambled siRNA prep well. The P20 adds 2 uL of 10 uM siRNA below the liquid surface, aiming 2mm below the estimated liquid surface after dispensing  and the P300 mixes the dilution. Then the Lipofectamine-only control is added.
-3. Prepare the Lipofectamine master mix in slot 8. The robot dilutes Lipofectamine 2000 in Opti-MEM and mixes in tube rack because it's at room temperature. The dilution is same as siRNA. The code adds one or more tubes based on the number of siRNA. The diluted Lipofectamine incubates for 5 minutes by default.
-4. Combine and incubate the mixtures. The P300 adds 100 uL of diluted Lipofectamine to each prepared dilution in slot 2 and mixes. This incubates for 20 minutes by default. 
-5. Transfecting cells in slot 1. The P20 transfers 20 uL from each prep well to each assigned replicate well. It delivers the 2uL at one position, 3 mm above the well floor, using a fresh tip for every replicate. The untransfected control receives no transfection mixture.
-
 ## Initial labware setup
 P300 Gen2 on the left and the P20 Gen2 on the right. 
 1. Destination plate - Costar 3370 96-well plate with cells with 100 uL of culture medium
@@ -71,6 +64,12 @@ P300 Gen2 on the left and the P20 Gen2 on the right.
 ![Plate layout for 20 siRNAs](20_siRNAs.JPG)
 *Figure 5. 96 well destination plate layout for 20 siRNAs and 3 controls in triplicate. Replicates are arranged side by side in 3 columns (1-3, 4-6 and 7-9), taking 69 wells. Control abbreviations are defined in Figure 3.*
 
+## Workflow
+1. Exchange the culture medium. If switched on in the Opentrons App, the P300 removes 60 uL of medium from each well and replaces it with 60 uL of fresh medium. The robot completes one column before moving to the next.
+2. Prepare the siRNA dilutions in slot 2. The P300 adds 100 uL of Opti-MEM to each targeting or scrambled siRNA prep well. The P20 adds 2 uL of 10 uM siRNA below the liquid surface, aiming 2mm below the estimated liquid surface after dispensing  and the P300 mixes the dilution. Then the Lipofectamine-only control is added.
+3. Prepare the Lipofectamine master mix in slot 8. The robot dilutes Lipofectamine 2000 in Opti-MEM and mixes in tube rack because it's at room temperature. The dilution is same as siRNA. The code adds one or more tubes based on the number of siRNA. The diluted Lipofectamine incubates for 5 minutes by default.
+4. Combine and incubate the mixtures. The P300 adds 100 uL of diluted Lipofectamine to each prepared dilution in slot 2 and mixes. This incubates for 20 minutes by default. 
+5. Transfecting cells in slot 1. The P20 transfers 20 uL from each prep well to each assigned replicate well. It delivers the 2uL at one position, 3 mm above the well floor, using a fresh tip for every replicate. The untransfected control receives no transfection mixture.
 
 ## Problems encountered and solved
 - Small-volume pipetting: Reducing the 12 well protocol down tenfold gave 0.2 uL of 100 uM siRNA per well. To avoid pipetting 0.2 uL directly, the robot prepares a batch using 2 uL of 10 µM siRNA in 100 uL of Opti-MEM, preserving the original dilution ratio.
