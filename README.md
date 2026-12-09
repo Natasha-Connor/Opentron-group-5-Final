@@ -26,8 +26,8 @@ After uploading the python protocol to the Opentrons App, users can adjust the e
 This interface allows the users to change:
 - the number of siRNAs (1-20)
 - the number of replicates (1-4)
-- Any combination of 3 controls: Scrambled siRNA, Lipofectamine only, untransfected
 - Medium change or no change
+- Any combination of 3 controls: Scrambled siRNA, Lipofectamine only, untransfected
 - Incubation time for Lipofectamine and Lipofectamine + siRNA
 
 ![Opentrons App run-parameter form](./parameters.png)
