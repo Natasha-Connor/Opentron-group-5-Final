@@ -68,7 +68,7 @@ P300 Gen2 on the left and the P20 Gen2 on the right.
 ## Workflow
 1. Exchange the culture medium. If switched on in the Opentrons App, the P300 removes 60 uL of medium from each well and replaces it with 60 uL of fresh medium. The robot completes one column before moving to the next.
 2. Prepare the siRNA dilutions in slot 2. The P300 adds 100 uL of Opti-MEM to each targeting or scrambled siRNA prep well. The P20 adds 2 uL of 10 uM siRNA below the liquid surface, aiming 2mm below the estimated liquid surface after dispensing  and the P300 mixes the dilution. Then the Lipofectamine-only control is added.
-3. Prepare the Lipofectamine master mix in slot 8. The robot dilutes Lipofectamine 2000 in Opti-MEM and mixes in tube rack because it's at room temperature. The dilution is same as siRNA. The code adds one or more tubes based on the number of siRNA. The diluted Lipofectamine incubates for 5 minutes by default.
+3. Prepare the Lipofectamine master mix in slot 8. The robot dilutes Lipofectamine 2000 in Opti-MEM and mixes in tube rack because it's at room temperature. The dilution is same as siRNA. The code adds one or more tubes based on the number of siRNA conditions used. The diluted Lipofectamine incubates for 5 minutes by default.
 4. Combine and incubate the mixtures. The P300 adds 100 uL of diluted Lipofectamine to each prepared dilution in slot 2 and mixes. This incubates for 20 minutes by default. 
 5. Transfecting cells in slot 1. The P20 transfers 20 uL from each prep well to each assigned replicate well. It delivers the 2uL at one position, 3 mm above the well floor, using a fresh tip for every replicate. The untransfected control receives no transfection mixture.
 
