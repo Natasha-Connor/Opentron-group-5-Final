@@ -49,11 +49,9 @@ GROWTH_CHANNELS, OPTIMEM_CHANNELS = ["A1", "A2"], ["A12", "A11"]
 WASTE_CHANNELS = ["A%d" % i for i in range(1, 7)] # This creates a list of A1 to A6
 FIRST_COLUMN, PREP_FIRST_COLUMN, ROWS_PER_BLOCK = 1, 1, 8
 
-# Heights(mm)
+# Heights(mm) of dispensing and aspirating locations.
 REMOVE_Z = 1.0
 PREP_FLOOR_Z = 2.0
-# The step-1 mix draws from here and returns near the surface, turning the
-# arm over rather than stirring one spot.
 MIX_PREP_Z = 1.0
 # The 1.5 mL tubes are pointed, but are defined as cylinders. 
 # When we followed the standard dimensions, the pipette tips did not have 
@@ -64,28 +62,20 @@ TUBE_FLOOR_Z = 2.0
 MIN_Z = 2.0
 SUBMERGE = 2.0
 DISPENSE_FROM_TOP = -2.0
-# The dose is delivered with the tip IN the medium, on purpose: the complex
-# transfers by contact instead of falling, which is more reliable than letting
-# a 20 uL drop leave the tip in air. So the limits here are the cell monolayer
-# below and the rim above - NOT the liquid surface. A fresh tip every well
-# means touching the medium carries nothing between wells.
 DELIVER_Z = 3.0
-DELIVER_MIN_CLEARANCE = 1.0   # mm above the cell-well floor. The tip may enter
-                              # the medium but never gets closer to the cells
-                              # than the medium change already goes.
+DELIVER_MIN_CLEARANCE = 1.0  
 RESERVOIR_MIN_DEPTH = 3.0
 
-# Measured from the deck, not a well. The OT-2 does not check what is
-# between start and finish, and the slot-7 block reaches 129.4 mm while
-# everything else is under 32 mm. 140 clears it; 147 is the API's ceiling.
 SAFE_Z = 140.0
+# This safe zone prevents the pipettes from crashing into the
+# 129.4 mm temperature module / aluminum stand.
 
-# ---- Volumes (uL).
-# The lipid master mix and the medium are made with 15% (EXCESS), since some could be left behind
-# which is TUBE_DEAD and RESERVOIR_DEAD 
-# A prep well is never filled past 80% of its depth (PREP_FILL_FRACTION) #######################################################
-# The cells arrive in 100 uL (ARRIVAL_UL) and only 60 uL is exchanged (EXCHANGE_UL) so the cells 
-# do not die
+# Volumes (uL).
+# The lipid master mix and the medium are made with 15% excess, since some could be left behind.
+# TUBE_DEAD and RESERVOIR_DEAD account for this. The prep wells are not filled past 80% depth 
+# (PREP_FILL_FRACTION). The cells arrive in 100 uL (ARRIVAL_UL) and only 60 uL is exchanged (EXCHANGE_UL) 
+# so the cells do not die. As the opentron cannot tilt the plates and aspirating too close to
+# well floors created air bubbles in our tests, 60ul is the amount we can reliably exchange.
 BATCH_WELLS = 10
 OPTIMEM_PER_WELL = 10.0
 SIRNA_PER_WELL = 0.2
@@ -109,7 +99,7 @@ P300_MIN, P300_CAP = 20.0, 299.5
 ASPIRATE_RATE = 0.4
 BULK_RATE = 1.0
 DISPENSE_RATE = 0.5
-PREP_RATE = 0.4          # the 2 uL of siRNA, laid under the Opti-MEM
+PREP_RATE = 0.4          
 TOUCH_SPEED = 20
 
 # Mixing speeds were chosen based on delicacy of chemicals. The shear-sensitive 
@@ -122,9 +112,8 @@ TEMP_C = 10 #This is the temperature the siRNA is held at. It is a compromise
 # between the siRNA's ideal temperature of approximately 4C and the time 
 # required for the temperature module to bring it to this temperature.
 
-######################################################
 # PART 2: User interface
-####################################################### 
+
 # This is the screen that comes up in the Opentron app when the user starts to 
 # run the code. It lets them choose the parameters they want: number of siRNAs,
 # number of replicates for each siRNA condition, lipid standing duration, complex
@@ -159,9 +148,8 @@ def add_parameters(parameters):
         parameters.add_bool(variable_name=var, display_name=name,
                             description=desc, default=True)
 
-##################
+
 # PART 3: DECK
-##################
 
 # Setting up the protocol by defining variables. First we load labware into the protocol by
 # connecting labware and opentron locations.
@@ -195,7 +183,7 @@ def run(protocol: protocol_api.ProtocolContext):
     def rate_for(pip, uL_per_s):
         return uL_per_s / default_uls[pip.mount]
 
-#### Waste
+    # Waste
     # WASTE_CHANNELS has been defined as A1 to A6, and waste as reservoir 4. 
     # The next line connects them to make the waste reservoir wells a callable list.
 
@@ -221,8 +209,7 @@ def run(protocol: protocol_api.ProtocolContext):
     # of the maximum capacities of the two types of tubes used
     
     
-    ##################
-    # ---- PART 4: plan.
+    # PART 4: plan.
     
     # CONDITIONS
     # Conditions contains dictionaries of siRNA conditions. The number is the number of siRNAs the user chose. 
@@ -266,7 +253,6 @@ def run(protocol: protocol_api.ProtocolContext):
     # The plates are divided into blocks. On the cell plate, block width is number of replicates 
     # and length is 8.
     
-
     one_per_column = n_cond <= n_cols and reps <= n_rows
     if one_per_column:
         start = FIRST_COLUMN - 1 if FIRST_COLUMN - 1 + n_cond <= n_cols else 0
@@ -299,14 +285,14 @@ def run(protocol: protocol_api.ProtocolContext):
         for w in c["dests"]:
             cols_in_use.setdefault(int(w.well_name[1:]) - 1, []).append(w)
 
-    # ---- PART 4: plan. ----------------------------
+    #  PART 4: plan. 
     
-    # Assigning variables to the volumes we will use.
-    
+    # Assigning variables to the volumes we will use:
     # arm_per_well is 0.2 siRNA ul + 10 Opti-MEM ul – the original transfection
     # protocol scaled by ten. As we cannot pipette 0.2ul, we multiply it by ten in arm_ul 
     # to create the volume of siRNA-Opti-MEM mix we create per condition. complex_ul doubles
     # this to create the volume of siRNA-Lipofectamine complex.
+    
     arm_per_well = SIRNA_PER_WELL + OPTIMEM_PER_WELL 
     arm_ul = round(arm_per_well * BATCH_WELLS, 1)
     complex_ul = round(arm_ul * 2.0, 1) 
@@ -337,11 +323,14 @@ def run(protocol: protocol_api.ProtocolContext):
                  TUBE_MIX_POSITIONS[:max(1, min(n_mix_tubes,
                                                 len(TUBE_MIX_POSITIONS)))]]
 
-
     # Evenly distributes and assigns the dosed conditions across the in-use mixing tubes.
     per_tube_even = int(math.ceil(len(dosed) / float(len(mix_tubes))))
     for i, c in enumerate(dosed):
         c["mix"] = mix_tubes[min(i // per_tube_even, len(mix_tubes) - 1)]
+    
+    # Calculates conditions served, total volume, Lipofectamine volume, and Opti-MEM 
+    # volume of each tube. Next, calculates the total volume, Lipofectamine and Opti-MEM
+    # of all the mixing tubes.
     mix_served = [sum(1 for c in dosed if c["mix"] is t) for t in mix_tubes]
     mix_fill = [round(arm_ul * k * EXCESS + TUBE_DEAD, 1) for k in mix_served]
     mix_reagent = [round(v * (reagent_arm / arm_ul), 2) for v in mix_fill]
@@ -350,11 +339,16 @@ def run(protocol: protocol_api.ProtocolContext):
     reagent_neat = round(sum(mix_reagent), 2)
     optimem_in_mix = round(sum(mix_optimem), 2)
 
-    residual_ul = round(REMOVE_Z * cells_area, 1)
-    remove_ul = EXCHANGE_UL
+    # Cell growth medium replacement
+    residual_ul = round(REMOVE_Z * cells_area, 1) # Growth medium left on cells during replacement
+    remove_ul = EXCHANGE_UL #Removing and exchanging 60ul
     topup_ul = EXCHANGE_UL
 
-    n_reagent_only = sum(1 for c in conditions if c["kind"] == "reagent_only")
+    n_reagent_only = sum(1 for c in conditions if c["kind"] == "reagent_only") 
+    # Either one or zero reagent-only conditions
+    # The next lines calculate the total Opti-MEM, growth medium, and waste required / 
+    # created by the user's choices.
+    
     optimem_total = round(optimem_in_arm * len(sourced)
                           + arm_ul * n_reagent_only + optimem_in_mix, 1)
     growth_total = (round(max(0.0, topup_ul) * n_wells * EXCESS, 1)
@@ -363,17 +357,18 @@ def run(protocol: protocol_api.ProtocolContext):
 
     final_well_ul = ARRIVAL_UL + DOSE_UL
 
+    # This function is used to find the volumes the user must load into labware,
+    # rounding up to multiples of 'step' (5).
     def roundup(v, step):
         return math.ceil(v / step) * step
 
     sirna_load = roundup(sirna_draw + TUBE_DEAD, TUBE_LOAD_STEP)
     lipo_load = roundup(reagent_neat + TUBE_DEAD, TUBE_LOAD_STEP)
-
     res_dead = max(RESERVOIR_DEAD, RESERVOIR_MIN_DEPTH * res_area)
     per_channel = max(1.0, RESERVOIR_FILL_MAX - res_dead)
 
+    # Finding the number of reservoir channels and growth medium / Opti-MEM needed for each
     def channel_plan(total, available):
-        """Channels a liquid needs, and how much to pour into each."""
         n = min(max(1, int(math.ceil(total / per_channel))), max(1, len(available)))
         return n, min(RESERVOIR_FILL_MAX, roundup(total / n + res_dead, 500))
 
