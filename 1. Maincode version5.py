@@ -103,7 +103,7 @@ PREP_RATE = 0.4
 TOUCH_SPEED = 20
 
 # Mixing speeds were chosen based on delicacy of chemicals. The shear-sensitive 
-# siRNA and lipid-siRNA complexes are mixed at slower speeds. 
+# lipid-siRNA complexes are mixed at slower speeds. 
 MIX_FAST_N, MIX_FAST_ULS = 2, 120.0
 MIX_SLOW_N, MIX_SLOW_ULS = 1, 60.0
 MIX_COMPLEX_FAST_ULS = 90.0
