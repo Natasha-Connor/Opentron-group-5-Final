@@ -28,7 +28,6 @@ This interface allows the users to change:
 - the number of replicates (1-4)
 - Medium change or no change
 - Any combination of 3 controls: Scrambled siRNA, Lipofectamine only, untransfected
-- Incubation time for Lipofectamine and Lipofectamine + siRNA
 
 ![Opentrons App run-parameter form](./parameters.png)
 
