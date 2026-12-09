@@ -74,15 +74,17 @@ P300 Gen2 on the left and the P20 Gen2 on the right.
 
 ## Problems encountered and solved
 - Small-volume pipetting: Reducing the 12 well protocol down tenfold gave 0.2 uL of 100 uM siRNA per well. To avoid pipetting 0.2 uL directly, the robot prepares a batch using 2 uL of 10 µM siRNA in 100 uL of Opti-MEM, preserving the original dilution ratio.
-- Tip clearance in the reagent tubes:P300 tips were reaching too far into the 1.5 mL tubes and bending. We first attributed this to the tubes' conical shape against their cylindrical labware definition, but the real cause was a mis-calibrated rack, corrected with a position offset. The code still sets separate aspiration heights for the two pipettes, 1 mm above the floor for the P20, and 2 mm for the wider P300 tip. 
-- Temperature Module clearance: Pipette is lifted to 140 mm above the deck when moving between labware to not hit the temperature module
-- Master-mix capacity: Larger runs need more master mix so there needs to be more than one tube. The code calculates how many tubes are needed and prints the volume for each.
+- Tip clearance in the reagent tubes: P300 tips were reaching too far into the 1.5 mL tubes and bending. We first attributed this to the tubes' conical shape against their cylindrical labware definition, but the real cause was a mis-calibrated rack, corrected with a position offset. The code still sets separate aspiration heights for the two pipettes, 1 mm above the floor for the P20, and 2 mm for the wider P300 tip. 
+- Temperature Module clearance: The module's block stands 129 mm while everything else on the deck is under 32 mm, and the OT-2 does not check its own path. Pipette is now lifted to 140 mm above the deck when moving between labware to not hit the temperature module. 
+- Master-mix capacity: Larger runs need more master mix so there needs to be more than one 1,5 mL tubes. The code calculates how many tubes are needed and prints the volume for each.
 - Waste reservoir capacity: The code calculates the liquid waste dispensed into the reservoir wells during the run, moving to the next one to avoid overflow.
-- Medium exchange: The robot removes and replaces media one column at a time, limiting how long wells sit at 40 uL media.
+- Medium exchange: The robot removes and replaces media one column at a time. Same tips are used for the same column, which helps in reducing the tips used. There is no issue expected with reusing tips as cells are in same condition before the siRNA transfection.
+
 
 ## Future work
-- Test the protocol with cells and compare knockdown and well to well variability with manual transfection. The dye runs looked at liquid handling, and knockdown remains to be measured.
-- Check if using a multichannel pipette could shorten the medium exchange step.
+- The medium change: With 100 µL media in the wells of cell plate, we try to change as much as possible. For now, it’s capped at 60 µL removal, aspirating 1 mm above the floor of wells. However, the medium change is not 100% accurate and still gives issue. The user can opt to do this step manually and turn it off in the user interface, but room for further optimisation in future. 
+- No knockdown data: The dye runs tested liquid handling only. The protocol still has to be run with cells and compared against manual transfection for both knockdown efficiency and well-to-well variability.
+- Single-channel throughout:  We use single-channel pipette throughout the protocol since we require both p20 and p300 for both Opentron arms. We should check if there is a possibility of using multichannel pipette in steps such as medium exchange, mixing of the siRNA-OptiMEM, mixing of lipofectamine-OptiMEM or just general transfer of reagents.
 - Further explore ways to optimise small volume pipetting accuracy.
   
 # Optimisation Workflow
