@@ -67,6 +67,10 @@ P300 Gen2 on the left and the P20 Gen2 on the right.
 
 *Figure 3. 96 well destination plate layout for 9 siRNAs and 3 controls in triplicate. Columns 1-9 contain siRNAs 1-9. Columns 10-12 contain the scrambled siRNA (SC), Lipofectamine only (RO) and untransfected (UT) controls, respectively. Rows A–C contain the three replicates*
 
+![Plate layout for 20 siRNAs](20_siRNAs.jpg)
+*Figure 4. 96 well destination plate layout for 20 siRNAs and 3 controls in triplicate. Replicates are arranged side by side in 3 columns (1-3, 4-6 and 7-9), taking 69 wells. Control abbreviations are defined in Figure 3.*
+
+
 ## Problems encountered and solved
 - Small-volume pipetting: Reducing the 12 well protocol down tenfold gave 0.2 uL of 100 uM siRNA per well. To avoid pipetting 0.2 uL directly, the robot prepares a batch using 2 uL of 10 µM siRNA in 100 uL of Opti-MEM, preserving the original dilution ratio.
 - Tip clearance in the reagent tubes: The tubes limited how far the tips could reach. The code sets aspiration at 1 mm above the tube floor for the P20 and 2 mm for the wider P300 tip.
