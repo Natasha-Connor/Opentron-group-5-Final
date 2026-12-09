@@ -67,7 +67,7 @@ P300 Gen2 on the left and the P20 Gen2 on the right.
 
 *Figure 3. 96 well destination plate layout for 9 siRNAs and 3 controls in triplicate. Columns 1-9 contain siRNAs 1-9. Columns 10-12 contain the scrambled siRNA (SC), Lipofectamine only (RO) and untransfected (UT) controls, respectively. Rows A-C contain the three replicates*
 
-![Plate layout for 20 siRNAs](20_siRNAs.jpg)
+![Plate layout for 20 siRNAs](20_siRNAs.JPG)
 *Figure 4. 96 well destination plate layout for 20 siRNAs and 3 controls in triplicate. Replicates are arranged side by side in 3 columns (1-3, 4-6 and 7-9), taking 69 wells. Control abbreviations are defined in Figure 3.*
 
 
