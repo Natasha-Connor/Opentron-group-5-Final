@@ -29,7 +29,7 @@ This interface allows the users to change:
 
 ![Opentrons App run-parameter form](./parameters.png)
 
-Figure 1. Parameter form for the siRNA transfection protocol in the Opentron
+*Figure 1. Parameter form for the siRNA transfection protocol in the Opentron.*
 
 Before pipetting, the script checks that the selected conditions and replicates fit on the destination plate, that the required transfers meet the pipette volumes, and that the prep wells, master-mix tube, waste reservoir and tip racks can accommodate the run.  The script prints the setup instructions as protocol comments. The `LOAD` entries show reagent positions and loading volumes. The `PLATE MAP` entry lists each condition, its prep well and its destination wells. The `Tips` entry gives the number of P20 and P300 tips required.
 
@@ -57,7 +57,6 @@ P300 Gen2 on the left and the P20 Gen2 on the right.
 ![OT-2 labware setup](./labware.png)
 
 *Figure 2. OT-2 labware setup. The deck slot numbers correspond to the numbered list above.*
-Figure 2. Labware setup. The deck slot numbers correspond to the numbered list above.
 
 ### Prep plate and destination plate layout
 
