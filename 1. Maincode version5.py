@@ -12,7 +12,7 @@ metadata = {
 }
 ###################################################################
 # PART 1: SETTINGS
-###################################################################
+
 # Defining the labware. Our code is conducted using a single P20 and 
 # P300 pipette. We include two P20 tip racks to accomodate 20 siRNA
 # conditions with 4 replicates, which would use 110 P20 tips.
@@ -112,6 +112,7 @@ TEMP_C = 10 #This is the temperature the siRNA is held at. It is a compromise
 # between the siRNA's ideal temperature of approximately 4C and the time 
 # required for the temperature module to bring it to this temperature.
 
+############################################################
 # PART 2: User interface
 
 # This is the screen that comes up in the Opentron app when the user starts to 
@@ -148,7 +149,7 @@ def add_parameters(parameters):
         parameters.add_bool(variable_name=var, display_name=name,
                             description=desc, default=True)
 
-
+####################################################################
 # PART 3: DECK
 
 # Setting up the protocol by defining variables. First we load labware into the protocol by
@@ -208,7 +209,7 @@ def run(protocol: protocol_api.ProtocolContext):
     tube_max = min(chilled["A1"].max_volume, rt["A1"].max_volume) # Finding the smaller value
     # of the maximum capacities of the two types of tubes used
     
-    
+    ###########################################################################
     # PART 4: plan.
     
     # CONDITIONS
@@ -285,7 +286,6 @@ def run(protocol: protocol_api.ProtocolContext):
         for w in c["dests"]:
             cols_in_use.setdefault(int(w.well_name[1:]) - 1, []).append(w)
 
-    #  PART 4: plan. 
     
     # Assigning variables to the volumes we will use:
     # arm_per_well is 0.2 siRNA ul + 10 Opti-MEM ul – the original transfection
@@ -381,15 +381,13 @@ def run(protocol: protocol_api.ProtocolContext):
     n_waste_ch = min(len(waste_wells),
                      max(1, int(math.ceil(waste_total / WASTE_FILL_MAX))))
 
-    lipo_tube = rt[TUBE_LIPO]
-    for c in sourced:
+    lipo_tube = rt[TUBE_LIPO] # Lipofectamine location
+    for c in sourced: # Assigning source locations to conditions
         c["rack"] = chilled if c["cold"] else rt
         c["slot"] = TUBE_SLOT if c["cold"] else RT_SLOT
         c["src"] = c["rack"][c["source"]]
 
-    # The robot cannot see liquid: it tracks what it put in each vessel and
-    # aims from that. Keyed by the well, not its name - four labware have an
-    # A1.
+    # Tracking the liquid inside containers during the protocol run
     level = {lipo_tube: lipo_load}
     level.update({t: 0.0 for t in mix_tubes})
     level.update({c["src"]: sirna_load for c in sourced if c["kind"] == "sirna"})
@@ -398,19 +396,19 @@ def run(protocol: protocol_api.ProtocolContext):
     level.update({c["prep"]: 0.0 for c in dosed})
     level.update({w: 0.0 for w in waste_wells})
 
-    # A fresh tip for every transfer. A tip that has dispensed once is wetted
-    # and delivers slightly more than a dry one, so with no pre-wetting step
-    # this is the ONLY thing holding the wells to each other. Do not
-    # economise: the P300 tip that mixes an arm has been in that siRNA.
+    # Calculating number of tips needed during the run
     n_tips300 = ((2 * len(cols_in_use) if p.do_medium_change else 0)
                  + 2 * len(dosed) + 3)
     n_tips20 = len(sourced) + 1 + n_dosed_wells
 
-    fold_weaker = 5.0 / max(sirna_draw, 0.01)
+    fold_weaker = 5.0 / max(sirna_draw, 0.01) # Used in pre-flight error message 
 
 ###################################################################
-    # ---- PART 5: preflight. Refuse a run that cannot work, before the
-    # robot touches cells. ---------------------------------------------
+    # PART 5: preflight to avoid contaminating cells with problematic run
+
+    # Checks that values the user chose will work in the protocol and raises
+    # corresponding error messages if not.
+    
     checks = [
         (sirna_draw >= P20_MIN,
          "siRNA draw is %.2f uL, under the P20's %.1f uL minimum. Raise "
@@ -423,7 +421,8 @@ def run(protocol: protocol_api.ProtocolContext):
          "The P300 would meter %.1f uL, under its %.0f uL minimum. Raise "
          "replicates or the dose." % (min(optimem_in_arm, arm_ul), P300_MIN)),
         (not p.do_medium_change or EXCHANGE_UL >= P300_MIN,
-         "The exchange is %.1f uL, under the P300's %.0f uL minimum."
+         "The exchange is %.1f uL, under the P300's %.0f uL minimum." # if medium
+         # change is chosen, volume must exceed P300 minimum pipetting volume.
          % (EXCHANGE_UL, P300_MIN)),
         (SIRNA_PER_WELL < arm_per_well and REAGENT_PER_WELL < arm_per_well,
          "siRNA or Lipofectamine per well does not fit a %.2f uL arm."
@@ -442,8 +441,8 @@ def run(protocol: protocol_api.ProtocolContext):
          % (reps, final_prep_ul, final_prep_ul / prep_area, PREP_FLOOR_Z,
             min_prep_depth,
             int(math.ceil((min_prep_depth * prep_area + DOSE_UL * reps)
-                          / (2.0 * arm_per_well))))),
-        (mix_stroke >= P300_MIN,
+                          / (2.0 * arm_per_well))))), # Making sure pipette tip remains submerged
+        (mix_stroke >= P300_MIN, # In case of code alterations, not interface user choices
          "The step-1 mix stroke works out at %.1f uL, under the P300's %.0f uL "
          "minimum, so the arm would never be mixed. Lower MIX_PREP_Z below "
          "%.2f mm, or raise BATCH_WELLS."
@@ -477,8 +476,6 @@ def run(protocol: protocol_api.ProtocolContext):
          % (EXCHANGE_UL, ARRIVAL_UL - EXCHANGE_UL, REMOVE_Z, residual_ul,
             EXCHANGE_UL, (ARRIVAL_UL - EXCHANGE_UL) / cells_area,
             ARRIVAL_UL - residual_ul)),
-        # The dose deliberately touches the medium, so the surface is not a
-        # limit here. The monolayer is.
         (DELIVER_Z >= DELIVER_MIN_CLEARANCE,
          "DELIVER_Z is %.2f mm, closer to the cell monolayer than the %.2f mm "
          "this run allows. The dose is meant to touch the medium, not the cells."
@@ -506,6 +503,8 @@ def run(protocol: protocol_api.ProtocolContext):
          "Need %d P20 tips; %d rack(s) on the deck hold %d."
          % (n_tips20, len(p20.tip_racks), 96 * len(p20.tip_racks))),
     ]
+
+    # Gathering and displaying all the checks that failed so the user can fix them
     problems = [msg for ok, msg in checks if not ok]
     if problems:
         raise RuntimeError("Configuration problems:\n  - " + "\n  - ".join(problems))
