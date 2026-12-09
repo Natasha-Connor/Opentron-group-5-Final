@@ -2,7 +2,9 @@
 Code -
 ## Code A - Maincode
 High-level summary
+
 The code follows the following protocol: 
+
 Set-up:
 1. Opens a user-controlled interface allowing them to choose set various experimental parameters.
 2. Displays error messages if the entered values are beyond the protocol's range.
