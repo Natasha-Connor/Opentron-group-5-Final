@@ -60,7 +60,7 @@ P300 Gen2 on the left and the P20 Gen2 on the right.
 
 ### Prep plate and destination plate layout
 
-- Prep plate (slot 2) - Each condition that receives transfection Lipofectamine-siRNA is assigned one prep well. For up to 12 conditions, the code fills wells across row A (A1 - A12). For more than 12 conditions, it fills wells down each column (A1-H1, then A2-H2).
+- Prep plate (slot 2) - Each condition that receives transfection Lipofectamine-siRNA is assigned one prep well. For up to 12 conditions, the code fills wells across row A (A1 - A12). For more than 12 conditions, it fills wells down each column (A1-H1 then A2-H2).
 - Destination plate (slot 1) - Each condition is assigned the number of replicate wells selected in the Opentrons App. For up to 12 conditions, each condition gets its own column, with replicates down the rows. For more than 12 conditions, conditions are grouped into eight rows.
 
 ![Plate layout for nine siRNAs](9_siRNAs.JPG)
