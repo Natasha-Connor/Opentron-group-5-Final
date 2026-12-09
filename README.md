@@ -37,9 +37,9 @@ Before pipetting, the code checks that the selected conditions and replicates fi
 ## Initial labware setup
 P300 Gen2 on the left and the P20 Gen2 on the right. 
 1. Destination plate - Costar 3370 96-well plate with cells with 100 uL of culture medium
-2. Prep plate - empty Costar 3370 96-well plate for preparing the transfection siRNA-Lipofectamine
+2. Prep plate - empty Costar 3370 96-well plate for preparing the siRNA-Lipofectamine complex for transfection 
 3. First 20 uL tip rack
-4. Waste reservoir - leave empty. The robot uses channels A1-A6
+4. Waste reservoir - leave empty.
 5. Reagent reservoir - media in A1/A2 and Opti-MEM in A12/A11
 6. 300 uL tip rack.
 7. Temperature Module at 10C with the siRNA tube block - siRNAs from A1-D2 and scrambled siRNA in D6 
