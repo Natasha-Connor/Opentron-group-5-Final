@@ -97,7 +97,7 @@ All heights are measured from the well floor.
 - **6.0 mm** - The first small drop detached before reaching the liquid. Later drops merged with the surface as the liquid level rose. Lowering the tip further risked submerging it.
 - **3.0 mm** - The tip entered the receiving liquid while staying above the well floor to avoid touching cells attached to the bottom of the well.
 
-Buffer and fluorescein were drawn from channels A7 and A1 respectively of the reservoir (slot 5). The source plate (slot 2) contained 204 uL of fluorescein per well in A1-F3. Columns 1-2 supplied the 5 and 6 mm runs, and column 3 supplied the 3 mm runs. At each dispense height, the OT‑2 transferred 20 uL of fluorescein into 4  wells containing 100 uL buffer (Slot 1), using a fresh tip per well or one tip for all transfers. The 4 blanks (E9–E12) each contained 120 uL of buffer. We used fluorescence to compare dye delivery and calculated the coefficient of variation (CV) to compare dispensing consistency across heights and between fresh and reused tips. 
+Buffer and fluorescein were drawn from channels A7 and A1 respectively of the reservoir (slot 5). The source plate (slot 2) contained 204 uL of fluorescein per well in A1-F3. Columns 1-2 supplied the 5 and 6 mm runs, and column 3 supplied the 3 mm runs. At each dispense height, the OT‑2 transferred 20 uL of fluorescein into 4  wells containing 100 uL buffer (Slot 1), using a fresh tip per well or one tip for all transfers. The 4 blanks (E9-E12) each contained 120 uL of buffer. We used fluorescence to compare dye delivery and calculated the coefficient of variation (CV) to compare dispensing consistency across heights and between fresh and reused tips. 
 
 ![Receiving plate layout for Code B](./CodeB_plate%20design.JPG)
 
@@ -110,7 +110,7 @@ In Experiment 1, at a dispense height of 5 mm with a reused tip, fluorescence wa
 
 The OT-2 pre-wetted each tip by aspirating 20 uL of fluorescein and dispensing it to the same source well. During fresh tip, a new tip was pre-wetted before each transfer. In the reused tip condition, one tip was pre-wetted before the first of four transfers.
 
-The source wells (slot 2) each contained 204 uL of fluorescein. In each run, the OT-2 dispensed 20 uL of fluorescein into 4 receiving wells containing 100 uL of buffer. The dispense height was 5 mm above the well floor, with 3 runs per tip reuse/fresh condition. Wells E9–E12 served as blanks and each contained 120 uL of buffer.
+The source wells (slot 2) each contained 204 uL of fluorescein. In each run, the OT-2 dispensed 20 uL of fluorescein into 4 receiving wells containing 100 uL of buffer. The dispense height was 5 mm above the well floor, with 3 runs per tip reuse/fresh condition. Wells E9-E12 served as blanks and each contained 120 uL of buffer.
 
 Pre-wetting did not improve first dispense fluorescence compared with the earlier 5 mm runs with a reused tip. The final protocol uses a fresh tip for each well and dispenses 20 uL dose at 3 mm above the well floor.
 
