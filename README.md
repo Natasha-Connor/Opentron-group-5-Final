@@ -24,9 +24,9 @@ The volumes are scaled down for a 96-well plate which gives dilution 0.2uL in 10
 ## User interface
 After uploading the python protocol to the Opentrons App, users can adjust the experiment before each run. Depending on these settings the plate layout and reagent volumes change.
 This interface allows the users to change:
-- the number of siRNAs (1-4)
+- the number of siRNAs (1-20)
 - the number of replicates (1-4)
-- Any combination of 4 controls: Scrambled siRNA, Lipofectamine only, untransfected
+- Any combination of 3 controls: Scrambled siRNA, Lipofectamine only, untransfected
 - Medium change or no change
 - Incubation time for Lipofectamine and Lipofectamine + siRNA
 
