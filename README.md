@@ -106,7 +106,7 @@ This tested if liquid from the receiving wells was carried back into the source 
 
 The OT-2 dispensed 20 uL of clear buffer from one source well into 4 separate wells containing 100 uL of fluorescein each. Fluorescence was measured in the initially clear source wells after the 4 transfers. A4 and B4 had only buffers, which served as blanks.
 
-### 3. Improving small pipetting precision (Experiment 3 - four factor pipette precision.py)
+### 3. Improving small pipetting precision (Code: Experiment 3 - four factor pipette precision)
 This tested how four variables affected 1uL accuracy. The OT-2 pipetted 1uL fluorescein dye using 16 combinations of variables four times, over 64 wells in total. These wells were pre-filled with 49uL of PBS.
 
 The test wells were compared to wells of theoretically equal fluorescein:PBS ratio and 50uL volume. These were created from eight 200uL mixes. The OT-2 transferred 50uL of each into two separate wells, resulting in 16 50uL wells - 'comparison wells'. We expected these comparison wells, with minimum pipetted volume being four times that of the test wells, to have a more reliable 1:49 fluorescein/PBS ratio. The two subsets of each large well are technical replicates, but they also help account for the possibility of unevenly-distributed fluorescein within the large wells.
@@ -125,7 +125,7 @@ Three variables had a P Value below 0.05: pre-wetting the tip (0.000), dispense 
 
 There were several limitations of this experiment. The mixing speed was slow, the pipette tip aspirated fluorescein from deep inside the reservoir, and the tips pre-wetted with a larger volume than they transferred. As the pre-wetted tips spent longer within the deep reservoir, a follow-up experiment was devised to investigate this. As our main code evolved, our experiment variables adapted to match it. This means that the experiments do not map directly on to each other.
 
-### 4. Pre-wetting tip
+### 4. Pre-wetting tip (Code: Experiment 4 - pre-wet tip depth)
 This explored how reservoir aspiration / pre-wetting depth and pre-wetting volume affected the fluorescence. The OT-2 pipetted 1uL into 4 replicates of six conditions, each containing 100uL of water, plus 4 wells of water-only control.
 a.	Pre-wet 5ul, taking from near top of reservoir
 b.	Pre-wet 1ul, taking from near top of reservoir
