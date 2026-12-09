@@ -770,7 +770,7 @@ def run(protocol: protocol_api.ProtocolContext):
         change_medium()
 
     # 1) Diluting siRNA
-    # 100uL Opti-MEM into prep well -> 2uL siRNA -> mix with new p300
+    # Opti-MEM into prep well -> siRNA -> mix with new p300
     say(">> 1a. Opti-MEM into %d prep well(s), %.1f uL each, one tip"
         % (len(dosed), optimem_in_arm))
     pick(p300)
