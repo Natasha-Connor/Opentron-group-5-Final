@@ -14,7 +14,7 @@ The reference protocol (Figure 1) shared by the client is:
 3) Combine equal volumes of the siRNA and Lipofectamine dilutions and incubate for 20min at room temperature.
 4) Transfect 200uL into different areas of one well in a 12 well plate
 
-The volumes are scaled down for a 96-well plate which gives dilution 0.2uL in 10uL. Therefore, the siRNA dilution is prepared in batches using 2 uL of 10 uM siRNA working solution per 100 uL of Opti-MEM. This preserves the dilution ratio and avoids pipetting 0.2 uL of siRNA for each well. The original protocol distributes the siRNA-lipofectamine dropwise across several positions in each 12-well. For the smaller wells of a 96-well plate, Dr Weinert advised delivering the full 20 uL in one dispense at one position per well.
+The volumes are scaled down for a 96-well plate which gives dilution 0.2 uL siRNA/Lipofectamine in 10 uL Opti-MEM. Therefore, the siRNA dilution is prepared in batches for 10 wells using 2 uL of 10 uM siRNA working solution per 100 uL of Opti-MEM. This preserves the dilution ratio and avoids pipetting 0.2 uL of siRNA for each well. The original protocol distributes the siRNA-lipofectamine dropwise across several positions in each 12-well. For the smaller wells of a 96-well plate, Dr Weinert advised delivering the full 20 uL in one dispense at one position per well.
 
 <img width="923" height="420" alt="image" src="https://github.com/user-attachments/assets/517f5cff-84f1-4f0f-96d2-dba73f9159e2" />
 
