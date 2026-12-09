@@ -143,5 +143,4 @@ f.	No pre-wet, taking from near bottom of reservoir
 
 No variables had a P Value below 0.05. Unlike in the previous experiment, pre-wetting the tip did not show an effect on fluorescence. As pre-wetting tips did not appear to improve pipetting accuracy, it was removed from the main code to increase speed.
 
-## Adapting and Customising the Framework
 
