@@ -106,7 +106,7 @@ This tested if liquid from the receiving wells was carried back into the source 
 
 The OT-2 dispensed 20 uL of clear buffer from one source well into 4 separate wells containing 100 uL of fluorescein each. Fluorescence was measured in the initially clear source wells after the 4 transfers. A4 and B4 had only buffers, which served as blanks.
 
-### 3. Improving small pipetting precision
+### 3. Improving small pipetting precision (Experiment 3 - four factor pipette precision.py)
 This tested how four variables affected 1uL accuracy. The OT-2 pipetted 1uL fluorescein dye using 16 combinations of variables four times, over 64 wells in total. These wells were pre-filled with 49uL of PBS.
 
 The test wells were compared to wells of theoretically equal fluorescein:PBS ratio and 50uL volume. These were created from eight 200uL mixes. The OT-2 transferred 50uL of each into two separate wells, resulting in 16 50uL wells - 'comparison wells'. We expected these comparison wells, with minimum pipetted volume being four times that of the test wells, to have a more reliable 1:49 fluorescein/PBS ratio. The two subsets of each large well are technical replicates, but they also help account for the possibility of unevenly-distributed fluorescein within the large wells.
