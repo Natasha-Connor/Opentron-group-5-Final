@@ -17,7 +17,7 @@ The reference protocol is:
 The volumes are scaled down for a 96-well plate which gives dilution 0.2uL in 10uL. Therefore, the siRNA dilution is prepared in batches using 2 uL of 10 uM siRNA working solution per 100 uL of Opti-MEM. This preserves the dilution ratio and avoids pipetting 0.2 uL of siRNA for each well. The original protocol distributes the siRNA-lipofectamine dropwise across several positions in each 12-well. For the smaller wells of a 96-well plate, Dr Weinert advised delivering the full 20 uL in one dispense at one position per well.
 
 <img width="923" height="420" alt="image" src="https://github.com/user-attachments/assets/517f5cff-84f1-4f0f-96d2-dba73f9159e2" />
-*Figure 1. Reference protocol of siRNA transfection into a 12-well plate.*
+Figure 1. Reference protocol of siRNA transfection into a 12-well plate.
 
 
 ## User interface
@@ -102,7 +102,7 @@ At each dispense height, the OT‑2 transferred 20 uL of fluorescein into 4  wel
 
 ![Receiving plate layout for Code B](./CodeB_plate%20design.JPG)
 
-Figure 1. Receiving plate layout for the fluorescein delivery assay. Each group of 4 wells represents 4 dispenses at the indicated height, using either a fresh tip per well (f) or one tip across all four wells (r). B indicates buffer-only blanks.
+Figure 6. Receiving plate layout for the fluorescein delivery assay. Each group of 4 wells represents 4 dispenses at the indicated height, using either a fresh tip per well (f) or one tip across all four wells (r). B indicates buffer-only blanks.
 
 ### 2. Dispensing at 5mm after pre-wetting 20 uL (Code C)
 This tested if liquid from the receiving wells was carried back into the source well when the same tip was reused to dispense the same siRNA-Lipofectamine mixture into multiple wells. At 4.5 and 5.5 mm, the hanging drop could merge with the receiving liquid while the tip stayed above the surface. This allowed us to test if contact between the drop and the liquid could lead to carryback to the source wells. The 3.0 mm positive control modelled direct contact between the tip and the culture medium before the tip returned to aspirate more siRNA-Lipofectamine mixture. Even small volumes of culture medium carried back over repeated transfers could accumulate in the source well, potentially diluting the siRNA-Lipofectamine mixture and reducing the amount of siRNA delivered to later wells.
@@ -120,11 +120,12 @@ Variables:
   - **Dispensing height:** 1mm, 2mm (distance from well bottom)
   - **Pre-wetting pipette:** Yes, No (aspirating and dispensing 5uL fluorescein / siRNA once before aspirating 1uL)
 
-Unlike the comparison wells, the test well dispensing did not include blow-out. This was to both avoid splashes and measure the accuracy of the the variables more closely, as blow-outs may blunt the effect of liquid remaining inside the pipette enough to make it not visible within the small data sample. The two subsets of one large mixing well were anomalous, showing the same fluorescence as PBS, and these were excluded from the data analysis. The comparison wells had higher mean fluorescence than the test wells.
+Unlike the comparison wells, the test well dispensing did not include blow-out. This was to both avoid splashes and measure the accuracy of the the variables more closely, as blow-outs may blunt the effect of liquid remaining inside the pipette enough to make it not visible within the small data sample. The two subsets of one large mixing well were anomalous, showing the same fluorescence as PBS, and these were excluded from the data analysis. The comparison wells had higher mean fluorescence than the test wells, and so higher fluorescence was used as an indicator of accuracy.
 
 Three variables had a P Value below 0.05: pre-wetting the tip (0.000), dispense height (0.008), and aspiration speed (0.022). Contrary to expectations, wells filled with a pre-wetted tip were less fluorescent. Faster aspiration and higher dispensing height were both associated with slightly higher fluorescence.
 
 <img width="493" height="238" alt="image" src="https://github.com/user-attachments/assets/df023415-a62a-41ca-a5e1-c33237c4d5fc" />
+*Figure 7. JMP full factorial prediction profiler showing how aspiration speed, dispense speed, dispense height, and pre-wetting the tip affects fluorescein dispension.*
 
 There were several limitations of this experiment, which were learning points for us. The mixing speed was slower than that used in the final main code, the pipette tip aspirated fluorescein from deep inside the reservoir, and the tips pre-wetted with a larger volume than they transferred. As the pre-wetted tips spent longer within the deep reservoir, a follow-up experiment was devised to investigate this. As our main code evolved, our experiment variables adapted to match it. This means that the experiments do not map directly on to each other.
 
