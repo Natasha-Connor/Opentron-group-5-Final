@@ -75,7 +75,7 @@ SAFE_Z = 140.0
 # TUBE_DEAD and RESERVOIR_DEAD account for this. The prep wells are not filled past 80% depth 
 # (PREP_FILL_FRACTION). The cells arrive in 100 uL (ARRIVAL_UL) and only 60 uL is exchanged (EXCHANGE_UL) 
 # so the cells do not die. As the opentron cannot tilt the plates and aspirating too close to
-# well floors created air bubbles in our tests, 60ul is the amount we can reliably exchange.
+# well floors created air bubbles in our tests, 60ul is the amount the OT-2 can reliably exchange.
 BATCH_WELLS = 10
 OPTIMEM_PER_WELL = 10.0
 SIRNA_PER_WELL = 0.2
@@ -152,7 +152,7 @@ def add_parameters(parameters):
 ####################################################################
 # PART 3: DECK
 
-# Setting up the protocol by defining variables. First we load labware into the protocol by
+# Setting up the protocol by defining variables. First labware is loaded into the protocol by
 # connecting labware and opentron locations.
 
 def run(protocol: protocol_api.ProtocolContext):
@@ -175,7 +175,7 @@ def run(protocol: protocol_api.ProtocolContext):
     p20 = protocol.load_instrument(P20, P20_MOUNT,
                                    tip_racks=[rack20, rack20b])
    
-    # Here, we are setting the connecting the speed ratios we use for different
+    # Next, connecting the speed ratios used for different
     # experimental steps to the standard speeds of both the P20 and P300.
     
     default_uls = {p20.mount: p20.flow_rate.aspirate,
@@ -190,8 +190,8 @@ def run(protocol: protocol_api.ProtocolContext):
 
     waste_wells = [waste[ch] for ch in WASTE_CHANNELS]
     
-    # Below, we are defining the disposal location and relying on the opentron's automatic
-    # disposal location if it cannot identify the defined location.
+    # Below defines the disposal location, relying on the opentron's automatic
+    # disposal location if it cannot identify the defined place.
 
     try:
         trash_well = protocol.fixed_trash.wells()[0]
@@ -214,9 +214,9 @@ def run(protocol: protocol_api.ProtocolContext):
     
     # CONDITIONS
     # Conditions contains dictionaries of siRNA conditions. The number is the number of siRNAs the user chose. 
-    # The names are made by combining siRNA with a two-digit placeholder for (i+1) with i being every the n_sirna
-    # values. It connects each siRNA to its position in the list of tubes from A1 to D2. Next, we add
-    # the optional experimental controls to the list of conditions if the user chose to include them.
+    # The names are made by combining siRNA with a two-digit placeholder for (i+1) with i being the n_sirna
+    # values. It connects each siRNA to its position in the list of tubes from A1 to D2. Next, the
+    # the optional experimental controls are added to the list of conditions if the user chose to include them.
     # These are scrambled siRNA, which is kept on the chilled aluminium block with the other siRNAs, 
     # reagent-only, which is the lipofectamine and optiMEM mix formed in the un-chilled tube rack,
     # and untreated cells.
@@ -232,17 +232,17 @@ def run(protocol: protocol_api.ProtocolContext):
             conditions.append({"name": name, "kind": kind, "source": src,
                                "cold": cold})
 
-    # Here we create lists of conditions depending on whether corresponding cells will receive
+    # Next, the code creates lists of conditions depending on whether corresponding cells will receive
     # a treatment, and whether they have a defined source. We calculate the number of wells
-    # and treated wells from the lengths of these and the users choice of replicates. We 
-    # also define the number of columns and rows from the labware choice.
+    # and treated wells from the lengths of these and the users choice of replicates. It 
+    # also defines the number of columns and rows from the labware choice.
     n_cond = len(conditions)
     dosed = [c for c in conditions if c["kind"] != "untreated"]
     sourced = [c for c in conditions if c["source"] is not None]
     n_wells, n_dosed_wells = n_cond * reps, len(dosed) * reps
     n_cols, n_rows = len(cells.columns()), len(cells.rows())
 
-    # Here we determine the layout of siRNA dispensing based on how many conditions
+    # Here determines the layout of siRNA dispensing based on how many conditions
     # and replicates the user chose. At or below 12, each condition has its own column
     # and replicates go down the rows. Number of blocks of replicates is calculated from the number of 
     # conditions and rows, and if the user-determined calues exceeds plate capacity the code
@@ -287,10 +287,10 @@ def run(protocol: protocol_api.ProtocolContext):
             cols_in_use.setdefault(int(w.well_name[1:]) - 1, []).append(w)
 
     
-    # Assigning variables to the volumes we will use:
+    # Assigning variables to the volumes used:
     # arm_per_well is 0.2 siRNA ul + 10 Opti-MEM ul – the original transfection
-    # protocol scaled by ten. As we cannot pipette 0.2ul, we multiply it by ten in arm_ul 
-    # to create the volume of siRNA-Opti-MEM mix we create per condition. complex_ul doubles
+    # protocol scaled by ten. As the OT-2 cannot pipette 0.2ul, it is multiplied by ten in arm_ul 
+    # to create the volume of siRNA-Opti-MEM mix needed. complex_ul doubles
     # this to create the volume of siRNA-Lipofectamine complex.
     
     arm_per_well = SIRNA_PER_WELL + OPTIMEM_PER_WELL 
@@ -640,9 +640,9 @@ def run(protocol: protocol_api.ProtocolContext):
             protocol.delay(minutes=minutes)
 
     # How deep the tip goes when pipetting. 
-    # It flat wells and the reservoir the tip goes 2mm under the liquid surface, worked out from how much liquid is left
+    # In flat wells and the reservoir the tip goes 2mm under the liquid surface, worked out from how much liquid is left
     # so the pipette goes lower as the liquid is used
-    # In tubes, the height is fixed because the pointed bottom so this cannot be calculated
+    # In tubes, the height is fixed because of the pointed bottom so this cannot be calculated
     def flat_z(ul, floor_area):
         return MIN_Z if ul <= 0 else max(MIN_Z, ul / floor_area - SUBMERGE)
 
@@ -764,7 +764,6 @@ def run(protocol: protocol_api.ProtocolContext):
 
 ###################################################################
  # ---- PART 8:
-###################################################################
 
     if p.do_medium_change:
         say(">> 0. Medium change, column by column")
