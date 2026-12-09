@@ -1,15 +1,15 @@
 metadata = {"apiLevel": "2.19"}
 
 # Pipetting heights
-LOW = 5           # low dispense height, mm above the cell-well floor
-HIGH = 6          # high dispense height, mm above the cell-well floor
-CONTACT = 3.0       # tip-contact control dispense height, mm above the cell-well floor
-RESERVOIR_MM = 1  # aspirate from 1.0 mm above the reservoir floor
-PREP_Z = -3         # dispense/blow-out: top(-3) = 3 mm below the well rim
+LOW = 5           
+HIGH = 6          
+CONTACT = 3.0       
+RESERVOIR_MM = 1  
+PREP_Z = -3        
 
 # Labware
 SOURCE_PLATE = "costar3370flatbottomtransparent_96_wellplate_200ul"     # slot 2, fluorescein
-CELL_PLATE = "costar3370flatbottomtransparent_96_wellplate_200ul"       # slot 1, clear buffer that receives fluorescein (measured)
+CELL_PLATE = "costar3370flatbottomtransparent_96_wellplate_200ul"       # slot 1, buffer 
 RESERVOIR = "4ti0131_12_reservoir_21000ul"           # slot 5, A1 fluorescein, A7 clear buffer
 
 # Preparing volumes (uL)
@@ -18,10 +18,11 @@ BLANK_BUFFER_UL = 120
 SOURCE_DYE_UL = 204     # 4 x 20 uL used, 124 uL left
 TRANSFER_UL = 20
 
-# Design: 3 heights x 2 tip policies x 3 replicate runs = 18 runs.
-# Every run = 4 separate 20 uL transfers of fluorescein from its own source well
-# into 4 buffer cell-plate wells (dispense positions 1-4).
+# Design: 3 heights x 2 reuse/fresh x 3 replicate runs = 18 runs.
+# Every run = 4 20 uL transfers of fluorescein from source well
+# into 4 buffer plate wells
 # (run_id, source_well_plate, cell_well_plate, height_mm, tip_policy)
+# Fresh: new P20 tip for every transfer. Reuse: one P20 tip for all four transfers, then discard.
 
 # Main runs ( 5 mm and 6 mm): 12 runs, 48 cell-plate wells (A1-F8)
 RUNS = [
@@ -39,10 +40,8 @@ RUNS = [
     (12, "F2", ["F5", "F6", "F7", "F8"], HIGH, "Reuse"),
 ]
 
-# Tip-contact control runs (3.0 mm), kept separate from the main runs and run after them.
-# 6 runs, 24 cell-plate wells (A9-D12 + G1-G8).
-# Fresh: new P20 tip for every transfer. Reuse: one P20 tip for all four transfers, then discard.
-# (run_id, source_well_plate, cell_well_plate, height_mm, tip_policy)
+# Dispensing inside the buffer
+# Runs 13-18: 3 mm tip contact, 24 cell-plate wells (A9-D12 + G1-G8)
 CONTROL_RUNS = [
     (13, "A3", ["A9", "A10", "A11", "A12"], CONTACT, "Fresh"),
     (14, "B3", ["B9", "B10", "B11", "B12"], CONTACT, "Reuse"),
@@ -53,21 +52,17 @@ CONTROL_RUNS = [
 ]
 
 BLANKS = ["E9", "E10", "E11", "E12"]   # negative control, buffer only (120 uL)
-RESERVED_REFERENCES = ["F9", "F10", "F11", "F12",
-                       "G9", "G10", "G11", "G12"]  # cell plate, robot never touches;
-                                                   # prepared by hand: 100 uL buffer + 20 uL fluorescein
 
-# Expected design counts (checked at the start of run())
+# Expected design checks
 EXPECTED_RUNS = 18
 EXPECTED_EXPERIMENTAL_WELLS = 72       # 18 runs x 4 transfers
 EXPECTED_BLANKS = 4
-EXPECTED_REFERENCES = 8
-EXPECTED_RUNS_PER_COMBO = 3            # per height x tip policy
+EXPECTED_RUNS_PER_COMBO = 3           # replicates runs per condition
 
-DELIVER_SOURCE_Z = 1       # mm above the source (fluorescein) well floor; stays submerged down to 124 uL
+# Fluorescin transfer settings
+DELIVER_SOURCE_Z = 1       
 DELIVER_ASPIRATE_RATE = 0.4
 DELIVER_DISPENSE_RATE = 0.5
-
 
 def deliver_drop(protocol, pip, source, dest, volume):
     pip.aspirate(
@@ -105,28 +100,21 @@ def run(protocol):
     p300 = protocol.load_instrument("p300_single_gen2", "left", tip_racks=[tips300])
     p20 = protocol.load_instrument("p20_single_gen2", "right", tip_racks=[tips20])
 
-# Safety checks: main runs, tip-contact controls and blanks must not touch
-# the reserved reference wells, and no cell-plate well may be used twice.
+# Safety checks: stop before the robot moves to a well that is assigned more than once 
     main_wells = [w for _, _, wells, _, _ in RUNS for w in wells]
     control_wells = [w for _, _, wells, _, _ in CONTROL_RUNS for w in wells]
     robot_wells_list = main_wells + control_wells + BLANKS
     robot_wells = set(robot_wells_list)
-
-    overlap = robot_wells & set(RESERVED_REFERENCES)
-    if overlap:
-        raise RuntimeError(f"Reserved reference wells used by the robot: {sorted(overlap)}")
-
     duplicates = sorted({w for w in robot_wells_list if robot_wells_list.count(w) > 1})
     if duplicates:
         raise RuntimeError(f"Cell-plate wells assigned more than once: {duplicates}")
-
     source_wells_list = [src for _, src, _, _, _ in RUNS + CONTROL_RUNS]
     src_duplicates = sorted({s for s in source_wells_list if source_wells_list.count(s) > 1})
     if src_duplicates:
         raise RuntimeError(f"Source wells assigned more than once: {src_duplicates}")
 
 # Design checks: 18 runs numbered 1-18, 4 wells per run, 72 experimental wells,
-# 4 blanks, 8 references, 3 runs for every height x tip policy combination.
+# 4 blanks, 3 runs for every height x reuse/fresh combination.
     all_runs = RUNS + CONTROL_RUNS
     run_ids = [r[0] for r in all_runs]
     if run_ids != list(range(1, EXPECTED_RUNS + 1)):
@@ -140,9 +128,6 @@ def run(protocol):
                            f"got {len(experimental_wells)}")
     if len(set(BLANKS)) != EXPECTED_BLANKS:
         raise RuntimeError(f"Expected {EXPECTED_BLANKS} blanks, got {len(set(BLANKS))}")
-    if len(set(RESERVED_REFERENCES)) != EXPECTED_REFERENCES:
-        raise RuntimeError(f"Expected {EXPECTED_REFERENCES} reference wells, "
-                           f"got {len(set(RESERVED_REFERENCES))}")
     for height in (LOW, HIGH, CONTACT):
         for policy in ("Fresh", "Reuse"):
             n = sum(1 for r in all_runs if r[3] == height and r[4] == policy)
@@ -150,28 +135,28 @@ def run(protocol):
                 raise RuntimeError(f"{height} mm / {policy}: expected "
                                    f"{EXPECTED_RUNS_PER_COMBO} runs, got {n}")
 
-# 1) Clear buffer into the CELL plate (slot 1), one P300 tip
-    buffer_fill = [(w, CELL_BUFFER_UL) for w in main_wells]                # 48 wells, A1-F8
-    buffer_fill += [(w, CELL_BUFFER_UL) for w in control_wells]            # 24 wells, A9-D12 + G1-G8
-    buffer_fill += [(w, BLANK_BUFFER_UL) for w in BLANKS]                  # 4 wells, E9-E12 blanks
+# 1) Clear buffer into the CELL plate (slot 1), 1 P300 tip
+    buffer_fill = [(w, CELL_BUFFER_UL) for w in main_wells]                
+    buffer_fill += [(w, CELL_BUFFER_UL) for w in control_wells]            
+    buffer_fill += [(w, BLANK_BUFFER_UL) for w in BLANKS]                 
     p300.pick_up_tip()
     for well, vol in buffer_fill:
-        p300.aspirate(vol, reservoir["A7"].bottom(RESERVOIR_MM),rate=0.5)           # from reservoir A7
-        p300.dispense(vol, cell[well].top(PREP_Z))                         # 3 mm below the rim
+        p300.aspirate(vol, reservoir["A7"].bottom(RESERVOIR_MM),rate=0.5)           
+        p300.dispense(vol, cell[well].top(PREP_Z))                         
         p300.blow_out(cell[well].top(PREP_Z))
     p300.drop_tip()
 
 # 2) Fluorescein into the SOURCE plate (slot 2), new P300 tip
-    dye_fill = [(src, SOURCE_DYE_UL) for src in source_wells_list]         # 18 wells: A1-F2 + A3-F3
-    p300.pick_up_tip()                                                     # new tip
+    dye_fill = [(src, SOURCE_DYE_UL) for src in source_wells_list]         
+    p300.pick_up_tip()                                                    
     for well, vol in dye_fill:
-        p300.aspirate(vol, reservoir["A1"].bottom(RESERVOIR_MM))           # from reservoir A1
-        p300.dispense(vol, source[well].top(PREP_Z))                       # 3 mm below the rim
+        p300.aspirate(vol, reservoir["A1"].bottom(RESERVOIR_MM))           
+        p300.dispense(vol, source[well].top(PREP_Z))                       
         p300.blow_out(source[well].top(PREP_Z))
     p300.drop_tip()
 
-# 3) The experiment: runs 1-12 at 5 / 6 mm, fluorescein source -> clear-buffer cell-plate wells
+# 3) The experiment: runs 1-12 at 5 / 6 mm
     do_runs(protocol, p20, source, cell, RUNS)
 
-# 4) Tip-contact controls: runs 13-18 at CONTACT height (3.0 mm), Fresh or Reuse per run
+# 4) Dispensing inside the media: runs 13-18 at CONTACT height (3.0 mm)
     do_runs(protocol, p20, source, cell, CONTROL_RUNS)
