@@ -63,6 +63,9 @@ P300 Gen2 on the left and the P20 Gen2 on the right.
 - Prep plate (slot 2) - Each condition that receives transfection Lipofectamine-siRNA is assigned one prep well. For up to 12 conditions, the code fills wells across row A (A1-A12). For more than 12 conditions, it fills wells down each column (A1–H1, then A2–H2).
 - Destination plate (slot 1) - Each condition is assigned the number of replicate wells selected in the Opentrons App. For up to 12 conditions, each condition gets its own column, with replicates down the rows. For more than 12 conditions, conditions are grouped into eight rows.
 
+![Destination plate layout for nine targeting siRNAs and three controls in triplicate](./9_siRNAs.jpg)
+*Figure 3. 96 well destination plate layout for 9 siRNAs and 3 controls in triplicate. Columns 1-9 contain siRNAs 1-9. Columns 10-12 contain the scrambled siRNA (SC), Lipofectamine only (RO) and untransfected (UT) controls, respectively. Rows A–C contain the three replicates*
+
 ## Problems encountered and solved
 - Small-volume pipetting: Reducing the 12 well protocol down tenfold gave 0.2 uL of 100 uM siRNA per well. To avoid pipetting 0.2 uL directly, the robot prepares a batch using 2 uL of 10 µM siRNA in 100 uL of Opti-MEM, preserving the original dilution ratio.
 - Tip clearance in the reagent tubes: The tubes limited how far the tips could reach. The code sets aspiration at 1 mm above the tube floor for the P20 and 2 mm for the wider P300 tip.
