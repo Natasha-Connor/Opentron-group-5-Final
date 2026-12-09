@@ -88,22 +88,20 @@ P300 Gen2 on the left and the P20 Gen2 on the right.
 - Further explore ways to optimise small volume pipetting accuracy.
   
 # Optimisation Workflow
-### 1. Dispense Height and Tip Reuse (Code B)
+### 1. Testing dispense height and tip reuse (Code: Experiment 1 - dispense height and tip reuse)
 
-When adapting the client’s protocol from 12 wells to 96 wells, we needed the OT-2 to deliver a consistent 20 uL to each well. Dr Weinert wanted to dispense the same source into up to 4 replicate wells. She observed that by the 3rd or 4th dispense with a reused tip, the siRNA-Lipofectamine mixture could coat the outside of the tip and make the drop harder to release. During manual pipetting, she could release a hanging drop by touching the tip to the culture medium before discarding the tip.
-
-We tested if a hanging drop could merge with the receiving liquid while the tip stayed above the surface. Reusing a tip across wells receiving the same mixture would save time on tip changes and reduce plastic waste. Keeping the tip above the liquid would also reduce the risk of carrying medium back to the source through direct tip contact.
+When adapting the client’s protocol from 12 wells to 96 wells, we needed the OT-2 to deliver a consistent 20 uL to each of up to 4 replicate wells. The client observed that, by the 3rd or 4th dispense with a reused tip, the siRNA-Lipofectamine could coat the outside of the tip and make the drop harder to release. She released this by touching the tip to the culture medium before discarding it. We tested if a hanging drop could merge with the receiving liquid while the tip stayed above the surface. Reusing a tip across wells receiving the same mixture would save time on tip changes and reduce plastic waste. Keeping the tip above the liquid would also reduce the risk of carrying medium back to the source through direct tip contact.
 
 All heights are measured from the well floor.
-- **5.0 mm** - The 20 uL dispense formed approximately larger drops.
+- **5.0 mm** - The dispense formed larger drops.
 - **6.0 mm** - The first small drop detached before reaching the liquid. Later drops merged with the surface as the liquid level rose. Lowering the tip further risked submerging it.
 - **3.0 mm** - The tip entered the receiving liquid while staying above the well floor to avoid touching cells attached to the bottom of the well.
 
-At each dispense height, the OT‑2 transferred 20 uL of fluorescein into 4  wells containing buffer, using a fresh tip per well or one tip for all transfers. We used fluorescence to compare dye delivery and calculated the coefficient of variation (CV) across the receiving wells in each run to compare dispensing consistency across heights and between fresh and reused tips. 
+Buffer and fluorescein were drawn from channels A7 and A1 respectively of the reservoir (slot 5). The source plate (slot 2) contained 204 uL of fluorescein per well in A1-F3. Columns 1-2 supplied the 5 and 6 mm runs, and column 3 supplied the 3 mm runs. At each dispense height, the OT‑2 transferred 20 uL of fluorescein into 4  wells containing 100 uL buffer (Slot 1), using a fresh tip per well or one tip for all transfers. The 4 blanks (E9–E12) each contained 120 uL of buffer. We used fluorescence to compare dye delivery and calculated the coefficient of variation (CV) to compare dispensing consistency across heights and between fresh and reused tips. 
 
 ![Receiving plate layout for Code B](./CodeB_plate%20design.JPG)
 
-*Figure 6. Receiving plate layout . Each group of 4 wells represents 4 dispenses at the indicated height, using either a fresh tip per well (f) or one tip across all four wells (r). B indicates blanks.*
+*Figure 6. Receiving plate layout. Each group of 4 wells represents 4 dispenses at the indicated height, using either a fresh tip per well (f) or one tip across all four wells (r). B indicates blanks.*
 
 ### 2. Dispensing at 5mm after pre-wetting 20 uL (Code C)
 This tested if liquid from the receiving wells was carried back into the source well when the same tip was reused to dispense the same siRNA-Lipofectamine mixture into multiple wells. At 4.5 and 5.5 mm, the hanging drop could merge with the receiving liquid while the tip stayed above the surface. This allowed us to test if contact between the drop and the liquid could lead to carryback to the source wells. The 3.0 mm positive control modelled direct contact between the tip and the culture medium before the tip returned to aspirate more siRNA-Lipofectamine mixture. Even small volumes of culture medium carried back over repeated transfers could accumulate in the source well, potentially diluting the siRNA-Lipofectamine mixture and reducing the amount of siRNA delivered to later wells.
