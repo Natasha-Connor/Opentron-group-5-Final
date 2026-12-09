@@ -125,7 +125,9 @@ Unlike the comparison wells, the test well dispensing did not include blow-out. 
 Three variables had a P Value below 0.05: pre-wetting the tip (0.000), dispense height (0.008), and aspiration speed (0.022). Contrary to expectations, wells filled with a pre-wetted tip were less fluorescent. Faster aspiration and higher dispensing height were both associated with slightly higher fluorescence.
 
 <img width="493" height="238" alt="image" src="https://github.com/user-attachments/assets/df023415-a62a-41ca-a5e1-c33237c4d5fc" />
+
 *Figure 7. JMP full factorial prediction profiler showing how aspiration speed, dispense speed, dispense height, and pre-wetting the tip affects fluorescein dispension.*
+
 
 There were several limitations of this experiment, which were learning points for us. The mixing speed was slower than that used in the final main code, the pipette tip aspirated fluorescein from deep inside the reservoir, and the tips pre-wetted with a larger volume than they transferred. As the pre-wetted tips spent longer within the deep reservoir, a follow-up experiment was devised to investigate this. As our main code evolved, our experiment variables adapted to match it. This means that the experiments do not map directly on to each other.
 
