@@ -44,7 +44,7 @@ P300 Gen2 on the left and the P20 Gen2 on the right.
 6. 300 uL tip rack.
 7. Temperature Module at 10C with the siRNA tube block - siRNAs from A1-D2 and scrambled siRNA in D6 
 8. Tube rack at room temperature - Lipofectamine 2000 in A1 and empty master mix tubes in A2, A4, A5 and A6 as required
-9. Second 20 uL tip rack
+9. Second 20 uL tip rack (required for 18 or more siRNA conditions with 4 replicates and controls)
 10. Empty
 11. Empty
 
