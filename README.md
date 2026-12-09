@@ -103,6 +103,8 @@ Buffer and fluorescein were drawn from channels A7 and A1 respectively of the re
 
 *Figure 6. Receiving plate layout. Each group of 4 wells represents 4 dispenses at the indicated height, using either a fresh tip per well (f) or one tip across all four wells (r). B indicates blanks.*
 
+The final protocol dispenses the 20 uL at 3.0 mm above the well floor using a fresh tip for each receiving well.
+
 ### 2. Dispensing at 5mm after pre-wetting 20 uL (Code C)
 This tested if liquid from the receiving wells was carried back into the source well when the same tip was reused to dispense the same siRNA-Lipofectamine mixture into multiple wells. At 4.5 and 5.5 mm, the hanging drop could merge with the receiving liquid while the tip stayed above the surface. This allowed us to test if contact between the drop and the liquid could lead to carryback to the source wells. The 3.0 mm positive control modelled direct contact between the tip and the culture medium before the tip returned to aspirate more siRNA-Lipofectamine mixture. Even small volumes of culture medium carried back over repeated transfers could accumulate in the source well, potentially diluting the siRNA-Lipofectamine mixture and reducing the amount of siRNA delivered to later wells.
 
