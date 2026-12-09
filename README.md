@@ -31,12 +31,12 @@ This interface allows the users to change:
 
 *Figure 1. Parameter form for the siRNA transfection protocol in the Opentron.*
 
-Before pipetting, the script checks that the selected conditions and replicates fit on the destination plate, that the required transfers meet the pipette volumes, and that the prep wells, master-mix tube, waste reservoir and tip racks can accommodate the run.  The script prints the setup instructions as protocol comments. The `LOAD` entries show reagent positions and loading volumes. The `PLATE MAP` entry lists each condition, its prep well and its destination wells. The `Tips` entry gives the number of P20 and P300 tips required.
+Before pipetting, the code checks that the selected conditions and replicates fit on the destination plate, that the required transfers meet the pipette volumes, and that the prep wells, master-mix tube, waste reservoir and tip racks can accommodate the run.  The code prints the setup instructions as protocol comments. The `LOAD` entries show reagent positions and loading volumes. The `PLATE MAP` entry lists each condition, its prep well and its destination wells. The `Tips` entry gives the number of P20 and P300 tips required.
 
 ## Workflow
 1. Exchange the culture medium. If switched on in the Opentrons App, the P300 removes 60 uL of medium from each well and replaces it with 60 uL of fresh medium. The robot completes one column before moving to the next.
 2. Prepare the siRNA dilutions in slot 2. The P300 adds 100 uL of Opti-MEM to each targeting or scrambled siRNA prep well. The P20 adds 2 uL of 10 uM siRNA below the liquid surface, aiming 2mm below the estimated liquid surface after dispensing  and the P300 mixes the dilution. Then the Lipofectamine-only control is added.
-3. Prepare the Lipofectamine master mix in slot 8. The robot dilutes Lipofectamine 2000 in Opti-MEM and mixes in tube rack because it's at room temperature. The dilution is same as siRNA. The script adds one or more tubes based on the number of siRNA. The diluted Lipofectamine incubates for 5 minutes by default.
+3. Prepare the Lipofectamine master mix in slot 8. The robot dilutes Lipofectamine 2000 in Opti-MEM and mixes in tube rack because it's at room temperature. The dilution is same as siRNA. The code adds one or more tubes based on the number of siRNA. The diluted Lipofectamine incubates for 5 minutes by default.
 4. Combine and incubate the mixtures. The P300 adds 100 uL of diluted Lipofectamine to each prepared dilution in slot 2 and mixes. This incubates for 20 minutes by default. 
 5. Transfecting cells in slot 1. The P20 transfers 20 uL from each prep well to each assigned replicate well. It delivers the 2uL at one position, 3 mm above the well floor, using a fresh tip for every replicate. The untransfected control receives no transfection mixture.
 
@@ -60,12 +60,12 @@ P300 Gen2 on the left and the P20 Gen2 on the right.
 
 ### Prep plate and destination plate layout
 
-- Prep plate (slot 2) - Each condition that receives transfection Lipofectamine-siRNA is assigned one prep well. For up to 12 conditions, the script fills wells across row A (A1-A12). For more than 12 conditions, it fills wells down each column (A1–H1, then A2–H2).
+- Prep plate (slot 2) - Each condition that receives transfection Lipofectamine-siRNA is assigned one prep well. For up to 12 conditions, the code fills wells across row A (A1-A12). For more than 12 conditions, it fills wells down each column (A1–H1, then A2–H2).
 - Destination plate (slot 1) - Each condition is assigned the number of replicate wells selected in the Opentrons App. For up to 12 conditions, each condition gets its own column, with replicates down the rows. For more than 12 conditions, conditions are grouped into eight rows.
 
 ## Problems encountered and solved
 - Small-volume pipetting: Reducing the 12 well protocol down tenfold gave 0.2 uL of 100 uM siRNA per well. To avoid pipetting 0.2 uL directly, the robot prepares a batch using 2 uL of 10 µM siRNA in 100 uL of Opti-MEM, preserving the original dilution ratio.
-- Tip clearance in the reagent tubes: The tubes limited how far the tips could reach. The script sets aspiration at 1 mm above the tube floor for the P20 and 2 mm for the wider P300 tip.
+- Tip clearance in the reagent tubes: The tubes limited how far the tips could reach. The code sets aspiration at 1 mm above the tube floor for the P20 and 2 mm for the wider P300 tip.
 - Temperature Module clearance: Pipette is lifted to 140 mm above the deck when moving between labware to not hit the temperaure module
 - Master-mix capacity: Larger runs need more master mix so there needs to be more than one tube. The code calculates how many tubes are needed and prints the volume for each.
 - Medium exchange: The robot removes and replaces media one column at a time, limiting how long wells sit at 40 uL media.
