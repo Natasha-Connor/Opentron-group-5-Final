@@ -16,7 +16,8 @@ The reference protocol is:
 
 The volumes are scaled down for a 96-well plate which gives dilution 0.2uL in 10uL. Therefore, the siRNA dilution is prepared in batches using 2 uL of 10 uM siRNA working solution per 100 uL of Opti-MEM. This preserves the dilution ratio and avoids pipetting 0.2 uL of siRNA for each well. The original protocol distributes the siRNA-lipofectamine dropwise across several positions in each 12-well. For the smaller wells of a 96-well plate, Dr Weinert advised delivering the full 20 uL in one dispense at one position per well.
 
-[NATASHA'S DIAGRAM FOR THE ORIGINAL PROTOCOL MIGHT BE USEFUL HERE!!!]
+<img width="923" height="420" alt="image" src="https://github.com/user-attachments/assets/517f5cff-84f1-4f0f-96d2-dba73f9159e2" />
+
 
 ## User interface
 After uploading the python protocol to the Opentrons App, users can adjust the experiment before each run. Depending on these settings the plate layout and reagent volumes change.
